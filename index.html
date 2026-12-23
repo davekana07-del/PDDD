@@ -1,0 +1,3809 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>P.DDD — Photobox Deswinda Daveka Diandra</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:wght@700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --denim: #174F75;
+      --denim-dark: #103956;
+      --denim-light: #226B9B;
+      --pink: #E982AA;
+      --pink-dark: #CF648E;
+      --mint: #98D9BE;
+      --mint-dark: #6CC29F;
+      --tomato: #E94E35;
+      --tomato-dark: #C83B25;
+      --ivory: #F3F0E9;
+      --ivory-card: #FAF8F4;
+      --blush: #F5A2B9;
+      --blush-soft: #FCE8EE;
+      --ink: #17344A;
+      --muted: #536B7D;
+      --border: rgba(23, 79, 117, 0.16);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-patch: 0 6px 0 rgba(23, 79, 117, 0.16), 0 12px 24px rgba(23, 79, 117, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-color: var(--ivory);
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(152, 217, 190, 0.42) 0%, transparent 32%),
+        radial-gradient(circle at 92% 12%, rgba(245, 162, 185, 0.46) 0%, transparent 34%),
+        radial-gradient(circle at 85% 88%, rgba(233, 78, 53, 0.16) 0%, transparent 32%),
+        radial-gradient(circle at 12% 84%, rgba(23, 79, 117, 0.15) 0%, transparent 30%),
+        radial-gradient(rgba(23, 79, 117, 0.07) 1.4px, transparent 1.4px),
+        radial-gradient(rgba(233, 130, 170, 0.09) 1.4px, transparent 1.4px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+      background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 14px 14px;
+      background-attachment: fixed;
+    }
+    .color-ribbon {
+      height: 7px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--denim) 0%, var(--mint) 25%, var(--pink) 50%, var(--blush) 75%, var(--tomato) 100%);
+      box-shadow: 0 2px 6px rgba(23, 79, 117, 0.12);
+    }
+
+    .font-display {
+      font-family: 'Fredoka', 'Inter', sans-serif;
+    }
+
+    .app-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Top Header */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: linear-gradient(90deg, rgba(152,217,190,0.22) 0%, #FFFFFF 48%, rgba(245,162,185,0.24) 100%);
+      border: 2.5px solid var(--denim);
+      border-radius: 22px;
+      padding: 10px 16px;
+      box-shadow: 0 5px 0 rgba(23, 79, 117, 0.14), 0 8px 20px rgba(23, 79, 117, 0.08);
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-patch {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 2.5px solid var(--denim);
+      outline: 2px dashed var(--pink);
+      box-shadow: 0 3px 0 rgba(16, 57, 86, 0.25);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: 0.06em;
+      line-height: 1;
+    }
+
+    .ddd-p  { color: var(--denim); text-shadow: 0 1.5px 0 rgba(152,217,190,0.9); }
+    .ddd-dot { color: var(--tomato); }
+    .ddd-l1 { color: var(--mint-dark); text-shadow: 0 1.5px 0 var(--denim-dark); }
+    .ddd-l2 { color: var(--pink); text-shadow: 0 1.5px 0 var(--denim-dark); }
+    .ddd-l3 { color: var(--tomato); text-shadow: 0 1.5px 0 var(--denim-dark); }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8x;
+      flex-wrap: wrap;
+    }
+
+    .icon-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid var(--border);
+      color: var(--denim);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .icon-pill:hover {
+      background: var(--blush-soft);
+      transform: translateY(-1px);
+    }
+
+    .icon-pill.active {
+      background: var(--mint);
+      border-color: var(--denim);
+      color: var(--denim-dark);
+    }
+
+    /* Stepper */
+    .stepper {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .step-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 2px solid transparent;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: left;
+      width: 100%;
+    }
+
+    .step-chip:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+
+    .step-chip.active {
+      background: #FFFFFF;
+      border: 2px solid var(--denim);
+      box-shadow: 0 4px 0 rgba(23, 79, 117, 0.16);
+      color: var(--denim);
+    }
+
+    .step-chip.done {
+      background: rgba(152, 217, 190, 0.28);
+      border: 2px solid rgba(23, 79, 117, 0.25);
+      color: var(--denim-dark);
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: var(--ivory);
+      border: 2px solid rgba(23, 79, 117, 0.2);
+      color: var(--muted);
+    }
+
+    .step-chip.active .step-num {
+      background: var(--pink);
+      border-color: var(--denim);
+      color: #FFFFFF;
+    }
+
+    .step-chip.done .step-num {
+      background: var(--mint);
+      border-color: var(--denim);
+      color: var(--denim-dark);
+    }
+
+    .step-meta {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .step-label {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .step-desc {
+      font-size: 0.72rem;
+      opacity: 0.85;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Per-page Step Guide Strip */
+    .guide-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: #FFFFFF;
+      border: 2px dashed rgba(23, 79, 117, 0.26);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+    }
+
+    .guide-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--denim);
+      background: var(--blush-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1.5px solid var(--pink);
+      white-space: nowrap;
+    }
+
+    .guide-steps {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      font-size: 0.78rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .guide-step {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .guide-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--denim);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Pages */
+    .page-panel {
+      display: none;
+      animation: fadeSlide 0.26s ease;
+    }
+
+    .page-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Embroidered Card */
+    .patch-card {
+      background: var(--ivory-card);
+      border: 2.5px solid var(--denim);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-patch);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .patch-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border-radius: 18px;
+      border: 1.8px dashed rgba(23, 79, 117, 0.16);
+      pointer-events: none;
+    }
+
+    /* Page 1: Intro & Email Info */
+    .p1-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .hero-patch-panel {
+      background: linear-gradient(155deg, var(--denim) 0%, #1B5E8A 65%, #16496D 100%);
+      color: var(--ivory);
+      border-radius: var(--radius-xl);
+      padding: 28px 26px;
+      border: 3px solid #FFFFFF;
+      outline: 2.5px dashed var(--denim);
+      box-shadow: var(--shadow-patch);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-patch-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 2px,
+        transparent 2px,
+        transparent 8px
+      );
+      pointer-events: none;
+    }
+
+    .patch-title-wrap {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .embroidered-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      width: fit-content;
+      background: var(--mint);
+      color: var(--denim-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 3px 0 rgba(16, 57, 86, 0.35);
+    }
+
+    .puffy-wordmark {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: clamp(3rem, 6vw, 4.2rem);
+      line-height: 0.95;
+      letter-spacing: 0.06em;
+      margin: 4px 0 0;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .puffy-wordmark .w-p {
+      color: var(--ivory);
+      text-shadow: -3px -3px 0 #103956, 3px -3px 0 #103956, -3px 3px 0 #103956, 3px 3px 0 #103956, 0 6px 0 #103956;
+    }
+    .puffy-wordmark .w-dot {
+      color: var(--blush);
+      text-shadow: -2.5px -2.5px 0 #103956, 2.5px -2.5px 0 #103956, -2.5px 2.5px 0 #103956, 2.5px 2.5px 0 #103956, 0 5px 0 #103956;
+    }
+    .puffy-wordmark .w-d1 {
+      color: var(--mint);
+      text-shadow: -3px -3px 0 #103956, 3px -3px 0 #103956, -3px 3px 0 #103956, 3px 3px 0 #103956, 0 6px 0 #103956;
+    }
+    .puffy-wordmark .w-d2 {
+      color: var(--pink);
+      text-shadow: -3px -3px 0 #103956, 3px -3px 0 #103956, -3px 3px 0 #103956, 3px 3px 0 #103956, 0 6px 0 #103956;
+    }
+    .puffy-wordmark .w-d3 {
+      color: var(--tomato);
+      text-shadow: -3px -3px 0 #103956, 3px -3px 0 #103956, -3px 3px 0 #103956, 3px 3px 0 #103956, 0 6px 0 #103956;
+    }
+
+    .hero-copy {
+      font-size: 0.93rem;
+      line-height: 1.55;
+      color: rgba(243, 240, 233, 0.94);
+      margin: 0;
+      max-width: 44ch;
+    }
+
+    .mini-features {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mini-tag {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px dashed rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    .hero-strip-deco {
+      position: relative;
+      z-index: 1;
+      background: var(--ivory);
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 2px solid var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--denim);
+    }
+
+    .hero-strip-frames {
+      display: flex;
+      gap: 6px;
+    }
+
+    .hero-mini-photo {
+      width: 42px;
+      height: 50px;
+      border-radius: 8px;
+      border: 2px solid var(--denim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+    }
+
+    /* Form Card */
+    .form-panel {
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .section-heading {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--denim);
+      margin: 0 0 4px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--denim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .field-hint {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 2px solid rgba(23, 79, 117, 0.25);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--denim);
+      box-shadow: 0 0 0 4px rgba(152, 217, 190, 0.45);
+    }
+
+    .field-input.invalid {
+      border-color: var(--tomato);
+      box-shadow: 0 0 0 3px rgba(233, 78, 53, 0.18);
+    }
+
+    .field-error {
+      font-size: 0.75rem;
+      color: var(--tomato);
+      font-weight: 600;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    /* Layout mode choices */
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mode-option {
+      background: #FFFFFF;
+      border: 2px solid rgba(23, 79, 117, 0.2);
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      color: var(--denim);
+    }
+
+    .mode-option:hover {
+      border-color: var(--pink);
+      transform: translateY(-1px);
+    }
+
+    .mode-option.active {
+      background: var(--blush-soft);
+      border-color: var(--denim);
+      box-shadow: 0 3px 0 rgba(23, 79, 117, 0.2);
+    }
+
+    .mode-icon-strip {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      background: var(--ivory);
+      border: 1.5px solid var(--denim);
+      border-radius: 5px;
+      padding: 3px;
+    }
+
+    .mode-icon-box {
+      width: 22px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--mint);
+    }
+
+    .mode-option[data-count="1"] .mode-icon-box {
+      width: 26px;
+      height: 24px;
+      background: var(--pink);
+    }
+
+    .mode-option[data-count="4"] .mode-icon-box {
+      height: 7px;
+      background: var(--denim-light);
+    }
+
+    .mode-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mode-sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 2px solid var(--denim-dark);
+      border-radius: 16px;
+      padding: 12px 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+      text-decoration: none;
+      line-height: 1;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 rgba(16, 57, 86, 0.35);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--pink);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--denim-dark);
+      text-shadow: 0 1px 0 rgba(16, 57, 86, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) { background: var(--pink-dark); }
+
+    .btn-denim {
+      background: var(--denim);
+      color: var(--ivory);
+      box-shadow: 0 4px 0 var(--denim-dark);
+    }
+
+    .btn-denim:hover:not(:disabled) { background: var(--denim-light); }
+
+    .btn-mint {
+      background: var(--mint);
+      color: var(--denim-dark);
+      box-shadow: 0 4px 0 var(--denim);
+    }
+
+    .btn-mint:hover:not(:disabled) { background: var(--mint-dark); color: #FFFFFF; }
+
+    .btn-tomato {
+      background: var(--tomato);
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 var(--tomato-dark);
+      border-color: var(--tomato-dark);
+    }
+
+    .btn-tomato:hover:not(:disabled) { background: var(--tomato-dark); }
+
+    .btn-soft {
+      background: #FFFFFF;
+      color: var(--denim);
+      border-color: rgba(23, 79, 117, 0.28);
+      box-shadow: 0 3px 0 rgba(23, 79, 117, 0.14);
+    }
+
+    .btn-soft:hover:not(:disabled) { background: var(--blush-soft); }
+
+    .btn-full { width: 100%; }
+
+    /* Page 2: Camera & Edit */
+    .p2-layout {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .stage-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .phase-toggle {
+      display: inline-flex;
+      background: #FFFFFF;
+      border: 2px solid var(--denim);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .phase-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .phase-btn.active {
+      background: var(--denim);
+      color: var(--ivory);
+    }
+
+    .phase-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Viewport */
+    .camera-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #102B3F;
+      border-radius: 18px;
+      border: 3px solid var(--denim);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+    }
+
+    .camera-stage video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .camera-stage video.mirrored { transform: scaleX(-1); }
+
+    .camera-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      background: linear-gradient(150deg, #174F75 0%, #226B9B 100%);
+      color: var(--ivory);
+      gap: 12px;
+    }
+
+    .camera-fallback.hidden { display: none; }
+
+    .countdown-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 57, 86, 0.35);
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(4.5rem, 12vw, 7rem);
+      font-weight: 700;
+      color: #FFFFFF;
+      text-shadow: 0 6px 0 var(--denim-dark), 0 0 24px rgba(233, 130, 170, 0.8);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .countdown-overlay.show { opacity: 1; }
+
+    .flash-overlay {
+      position: absolute;
+      inset: 0;
+      background: #FFFFFF;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .flash-overlay.flash { opacity: 0.95; transition: opacity 0.04s ease; }
+
+    .live-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(16, 57, 86, 0.82);
+      color: #FFFFFF;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--tomato);
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .pose-counter-pill {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--mint);
+      color: var(--denim-dark);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 2px solid var(--denim);
+    }
+
+    .pose-slots {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pose-slot {
+      width: 72px;
+      height: 54px;
+      border-radius: 10px;
+      border: 2px dashed rgba(23, 79, 117, 0.35);
+      background: rgba(255, 255, 255, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .pose-slot.filled { border-style: solid; border-color: var(--denim); }
+    .pose-slot img { width: 100%; height: 100%; object-fit: cover; }
+
+    .pose-slot-retake {
+      position: absolute;
+      bottom: 2px;
+      right: 2px;
+      background: var(--tomato);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      font-size: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .cam-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cam-group { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .timer-select {
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      color: var(--denim);
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .shutter-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .shutter-btn { padding: 13px 26px; font-size: 1.02rem; border-radius: 999px; }
+
+    /* Editor Canvas */
+    .canvas-stage {
+      width: 100%;
+      background: #E8E3D9;
+      border-radius: 18px;
+      border: 2.5px dashed rgba(23, 79, 117, 0.28);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .canvas-stage canvas {
+      max-width: 100%;
+      max-height: 500px;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 12px 28px rgba(23, 79, 117, 0.18);
+      touch-action: none;
+      cursor: grab;
+    }
+
+    .canvas-stage canvas:active { cursor: grabbing; }
+
+    .drag-hint {
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--muted);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    /* Editor Side Panel: Template vs Manual */
+    .editor-panel {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .edit-mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 2px solid var(--denim);
+      border-radius: 14px;
+      padding: 4px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .edit-mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .edit-mode-btn.active {
+      background: var(--pink);
+      color: #FFFFFF;
+      box-shadow: 0 2px 0 var(--denim-dark);
+    }
+
+    .template-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tpl-card {
+      background: #FFFFFF;
+      border: 2px solid rgba(23, 79, 117, 0.18);
+      border-radius: 15px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .tpl-card:hover { transform: translateY(-2px); border-color: var(--pink); }
+
+    .tpl-card.active {
+      border-color: var(--denim);
+      background: var(--blush-soft);
+      box-shadow: 0 3px 0 rgba(23, 79, 117, 0.22);
+    }
+
+    .tpl-swatch-bar {
+      height: 36px;
+      border-radius: 10px;
+      border: 2px solid var(--denim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      gap: 4px;
+    }
+
+    .tpl-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--denim);
+    }
+
+    .tpl-desc {
+      font-size: 0.7rem;
+      color: var(--muted);
+      line-height: 1.25;
+    }
+
+    .editor-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ed-tab {
+      padding: 8px 5px;
+      border-radius: 12px;
+      border: 2px solid rgba(23, 79, 117, 0.18);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .ed-tab.active { background: var(--denim); color: var(--ivory); border-color: var(--denim); }
+
+    .ed-pane {
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ed-pane.active { display: flex; }
+
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 245px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .frame-choice {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 2px solid rgba(23, 79, 117, 0.18);
+      cursor: pointer;
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-align: left;
+      transition: all 0.15s ease;
+    }
+
+    .frame-choice.active {
+      border-color: var(--denim);
+      background: var(--blush-soft);
+      box-shadow: 0 2px 0 rgba(23, 79, 117, 0.18);
+    }
+
+    .frame-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--denim);
+      flex-shrink: 0;
+    }
+
+    .frame-dot.knit {
+      background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.45) 0 3px, transparent 3px 6px),
+                        repeating-linear-gradient(-45deg, rgba(0,0,0,0.12) 0 3px, transparent 3px 6px);
+    }
+
+    .filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+    .filter-btn {
+      padding: 8px 5px;
+      border-radius: 11px;
+      border: 2px solid rgba(23, 79, 117, 0.18);
+      background: #FFFFFF;
+      color: var(--denim);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn.active { background: var(--mint); border-color: var(--denim); color: var(--denim-dark); }
+
+    .slider-row { display: flex; flex-direction: column; gap: 3px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.75rem; font-weight: 600; color: var(--denim); }
+    input[type="range"] { width: 100%; accent-color: var(--pink); cursor: pointer; }
+
+    .sticker-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      max-height: 215px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .sticker-btn {
+      background: #FFFFFF;
+      border: 2px solid rgba(23, 79, 117, 0.16);
+      border-radius: 11px;
+      padding: 6px 2px;
+      cursor: pointer;
+      font-size: 1.28rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+
+    .sticker-btn:hover { transform: scale(1.07); background: var(--blush-soft); border-color: var(--pink); }
+
+    .sticker-badge-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .sticker-badge-btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 2px solid var(--denim);
+      cursor: pointer;
+    }
+
+    .font-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .font-pill {
+      padding: 8px 8px;
+      border-radius: 11px;
+      border: 2px solid rgba(23, 79, 117, 0.18);
+      background: #FFFFFF;
+      color: var(--denim);
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .font-pill.active {
+      background: var(--mint);
+      border-color: var(--denim);
+      color: var(--denim-dark);
+    }
+
+    .sticker-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Page 3: Download & Gmail */
+    .p3-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .result-preview-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .result-img-wrap {
+      background: #E8E3D9;
+      padding: 14px;
+      border-radius: 18px;
+      border: 2.5px dashed rgba(23, 79, 117, 0.25);
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-img-wrap img {
+      max-width: 100%;
+      max-height: 460px;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 12px 26px rgba(23, 79, 117, 0.2);
+    }
+
+    .export-card {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recipient-box {
+      background: #FFFFFF;
+      border: 2px solid var(--denim);
+      border-radius: 16px;
+      padding: 13px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .recipient-info { min-width: 0; }
+    .recipient-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--pink-dark); }
+    .recipient-email { font-family: 'Fredoka', sans-serif; font-size: 0.98rem; font-weight: 700; color: var(--denim); word-break: break-all; }
+    .recipient-name { font-size: 0.8rem; color: var(--muted); }
+
+    .action-stack { display: flex; flex-direction: column; gap: 9px; position: relative; z-index: 1; }
+
+    .note-banner {
+      background: rgba(152, 217, 190, 0.25);
+      border: 1.5px dashed var(--denim);
+      border-radius: 14px;
+      padding: 11px 13px;
+      font-size: 0.78rem;
+      line-height: 1.48;
+      color: var(--denim-dark);
+      position: relative;
+      z-index: 1;
+    }
+
+    .gif-status {
+      font-size: 0.78rem;
+      color: var(--denim);
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+    }
+
+    .gif-status.show { display: flex; }
+
+    .nav-bottom-row { display: flex; gap: 8px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+    /* Mini Review Card Section on Bottom */
+    .review-banner {
+      background: var(--ivory-card);
+      border: 2px dashed rgba(23, 79, 117, 0.24);
+      border-radius: 20px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Star Picker */
+    .star-row { display: flex; gap: 6px; }
+    .star-btn {
+      font-size: 1.65rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #D4CFC5;
+      padding: 2px;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+    .star-btn.active { color: #F59E0B; transform: scale(1.08); }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .review-item {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(23, 79, 117, 0.15);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+    }
+
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      color: var(--denim);
+      margin-bottom: 3px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: var(--denim-dark);
+      color: var(--ivory);
+      border: 2px solid var(--mint);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(16, 57, 86, 0.28);
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 57, 86, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 900;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--ivory-card);
+      border: 3px solid var(--denim);
+      border-radius: 24px;
+      max-width: 540px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: var(--shadow-patch);
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .insight-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .insight-item {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(23, 79, 117, 0.16);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      line-height: 1.45;
+    }
+
+    .insight-item strong { color: var(--denim); }
+    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .team-card {
+      border-radius: 14px;
+      padding: 11px 10px;
+      border: 2px solid var(--denim);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: 0 3px 0 rgba(23, 79, 117, 0.16);
+    }
+    .team-card .team-role {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin: 2px auto 0;
+      border: 1.5px solid var(--denim);
+      background: #FFFFFF;
+      color: var(--denim);
+    }
+    .team-card .team-name {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--denim-dark);
+    }
+    .team-card .team-desc { font-size: 0.7rem; color: var(--ink); line-height: 1.3; }
+    @media (max-width: 520px) { .team-grid { grid-template-columns: 1fr; } }
+   
+    @media (max-width: 600px) {
+  .icon-pill {
+    min-height: 42px;
+    padding: 9px 13px;
+    font-size: 0.82rem;
+  }
+
+  .btn {
+    min-height: 44px;
+    padding: 12px 14px;
+  }
+
+  .pose-slot {
+    width: 82px;
+    height: 62px;
+  }
+
+  .pose-slot-retake {
+    width: 28px;
+    height: 28px;
+    font-size: 14px;
+    top: 2px;
+    right: 2px;
+    bottom: auto;
+  }
+
+  .ed-tab,
+  .filter-btn,
+  .font-pill {
+    min-height: 42px;
+  }
+
+  .sticker-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .sticker-btn {
+    min-height: 46px;
+    font-size: 1.4rem;
+  }
+
+  .top-actions,
+  .cam-group {
+    gap: 8px;
+  }
+}
+
+    @media (max-width: 860px) {
+      .p1-grid, .p2-layout, .p3-grid { grid-template-columns: 1fr; }
+      .step-desc { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .app-shell { padding: 10px 10px 30px; gap: 12px; }
+      .stepper { gap: 6px; }
+      .step-chip { padding: 8px; gap: 6px; }
+      .step-label { font-size: 0.78rem; }
+      .sticker-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="color-ribbon" aria-hidden="true"></div>
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-lockup" id="brandHome" title="Kembali ke awal">
+        <div class="brand-patch" aria-label="P.DDD Photobox Deswinda Daveka Diandra">
+          <span class="ddd-p">P</span><span class="ddd-dot">.</span><span class="ddd-l1">D</span><span class="ddd-l2">D</span><span class="ddd-l3">D</span>
+        </div>
+        <span class="brand-subtitle">Photobox Deswinda Daveka Diandra</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-pill" id="btnSoundToggle" title="Suara shutter">
+          <span id="soundIcon">🔊</span>
+          <span id="soundLabel">Suara</span>
+        </button>
+        <button type="button" class="icon-pill" id="btnAboutModal">
+          <span>🧶</span>
+          <span>About Me</span>
+        </button>
+        <button type="button" class="icon-pill" id="btnReviewModal">
+          <span>⭐</span>
+          <span>Ulasan</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 3-Step Navigation -->
+    <nav class="stepper" aria-label="Tahapan photobox">
+      <button type="button" class="step-chip active" data-step="1" id="stepBtn1">
+        <span class="step-num" style="background:var(--mint);color:var(--denim-dark);border-color:var(--denim);">💌</span>
+        <span class="step-meta">
+          <span class="step-label">Info Email</span>
+          <span class="step-desc">Tujuan kirim &amp; mode</span>
+        </span>
+      </button>
+      <button type="button" class="step-chip" data-step="2" id="stepBtn2">
+        <span class="step-num" style="background:var(--pink);color:#FFFFFF;border-color:var(--denim);">📸</span>
+        <span class="step-meta">
+          <span class="step-label">Foto &amp; Edit</span>
+          <span class="step-desc">Kamera, template, manual</span>
+        </span>
+      </button>
+      <button type="button" class="step-chip" data-step="3" id="stepBtn3" disabled>
+        <span class="step-num" style="background:var(--tomato);color:#FFFFFF;border-color:var(--denim);">🎁</span>
+        <span class="step-meta">
+          <span class="step-label">Unduh &amp; Kirim</span>
+          <span class="step-desc">HD, GIF &amp; Gmail</span>
+        </span>
+      </button>
+    </nav>
+
+    <!-- STEP 1: INFO EMAIL -->
+    <section class="page-panel active" id="page1">
+      <div class="guide-strip">
+        <span class="guide-title">Langkah-langkah</span>
+        <div class="guide-steps">
+          <span class="guide-step"><span class="guide-badge" style="background:var(--mint);color:var(--denim-dark);">●</span> Isi nama/judul momen</span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--pink);">●</span> Masukkan Gmail tujuan</span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--tomato);">●</span> Pilih mode Single / Strip lalu klik <strong>Mulai Foto</strong></span>
+        </div>
+      </div>
+
+      <div class="p1-grid">
+        <div class="hero-patch-panel">
+          <div class="patch-title-wrap">
+            <span class="embroidered-badge">★ Gratis • Tanpa Iklan • Tanpa Login</span>
+            <h1 class="puffy-wordmark" aria-label="P.DDD">
+              <span class="w-p">P</span><span class="w-dot">.</span><span class="w-d1">D</span><span class="w-d2">D</span><span class="w-d3">D</span>
+            </h1>
+            <div class="font-display" style="font-size:0.95rem;font-weight:600;color:var(--blush);letter-spacing:0.02em;">
+              Photobox Deswinda Daveka Diandra
+            </div>
+            <p class="hero-copy">
+              Photobox rajut &amp; denim interaktif langsung dari browser HP, laptop, atau tablet. Pilih template instan atau edit manual pakai frame rajut, banyak stiker, dan font caption favoritmu!
+            </p>
+          </div>
+
+          <div class="mini-features">
+            <span class="mini-tag">🧶 Frame Rajut Estetik</span>
+            <span class="mini-tag">✨ Template &amp; Manual</span>
+            <span class="mini-tag">💖 30+ Stiker &amp; Patch</span>
+            <span class="mini-tag">🎞️ Export HD + GIF</span>
+          </div>
+
+          <div class="hero-strip-deco">
+            <div>
+              <div class="font-display" style="font-weight:700;font-size:0.95rem;">Palet Denim &amp; Rajut Pastel</div>
+              <div style="font-size:0.74rem;color:var(--muted);">Simpel, cepat &amp; nyaman sesuai masukan responden</div>
+            </div>
+            <div class="hero-strip-frames" aria-hidden="true">
+              <div class="hero-mini-photo" style="background:#174F75;color:#F3F0E9;">P</div>
+              <div class="hero-mini-photo" style="background:#98D9BE;">D</div>
+              <div class="hero-mini-photo" style="background:#E982AA;color:#fff;">D</div>
+              <div class="hero-mini-photo" style="background:#E94E35;color:#fff;">D</div>
+            </div>
+          </div>
+        </div>
+
+        <form class="patch-card form-panel" id="infoForm" novalidate>
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <h2 class="section-heading">Info Pengiriman</h2>
+              <p class="section-sub">Masukkan alamat Gmail tujuan tempat hasil fotomu akan dikirim. Tidak perlu daftar akun.</p>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inputName">
+                <span>Nama / Judul Momen</span>
+                <span class="field-hint">Opsional</span>
+              </label>
+              <input class="field-input" id="inputName" type="text" placeholder="Contoh: Dina &amp; Bestie" maxlength="40" autocomplete="name" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="inputEmail">
+                <span>Alamat Gmail Penerima <span style="color:var(--tomato);">*</span></span>
+                <span class="field-hint">Wajib diisi</span>
+              </label>
+              <input class="field-input" id="inputEmail" type="email" placeholder="nama.kamu@gmail.com" required autocomplete="email" />
+              <span class="field-error" id="emailError">Mohon masukkan alamat email yang valid (contoh: nama@gmail.com).</span>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">
+                <span>Pilih Mode Photobox</span>
+                <span class="field-hint">Bisa ganti kapan saja</span>
+              </span>
+              <div class="mode-grid" role="radiogroup" aria-label="Mode foto">
+                <button type="button" class="mode-option" data-count="1">
+                  <span class="mode-icon-strip"><span class="mode-icon-box"></span></span>
+                  <span class="mode-title">Single</span>
+                  <span class="mode-sub">1 Foto</span>
+                </button>
+                <button type="button" class="mode-option active" data-count="3">
+                  <span class="mode-icon-strip">
+                    <span class="mode-icon-box"></span>
+                    <span class="mode-icon-box"></span>
+                    <span class="mode-icon-box"></span>
+                  </span>
+                  <span class="mode-title">Strip 3</span>
+                  <span class="mode-sub">3 Pose + GIF</span>
+                </button>
+                <button type="button" class="mode-option" data-count="4">
+                  <span class="mode-icon-strip">
+                    <span class="mode-icon-box"></span>
+                    <span class="mode-icon-box"></span>
+                    <span class="mode-icon-box"></span>
+                    <span class="mode-icon-box"></span>
+                  </span>
+                  <span class="mode-title">Strip 4</span>
+                  <span class="mode-sub">4 Pose + GIF</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;gap:10px;">
+            <button type="submit" class="btn btn-primary btn-full">Mulai Foto Sekarang →</button>
+            <div style="font-size:0.74rem;color:var(--muted);text-align:center;">
+              🔒 Foto diproses langsung di perangkatmu. Input data server bisa disimpan di
+              <a href="https://drive.google.com/drive/folders/1XA4hUtl1iZ0_3_yFnGWv2JYaYI6C57lH?usp=sharing" target="_blank" rel="noopener noreferrer" style="color:var(--denim);font-weight:700;">Google Drive</a>.
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- STEP 2: CAMERA & EDIT -->
+    <section class="page-panel" id="page2">
+      <div class="guide-strip">
+        <span class="guide-title">Langkah-langkah</span>
+        <div class="guide-steps">
+          <span class="guide-step"><span class="guide-badge" style="background:var(--mint);color:var(--denim-dark);">●</span> Atur Mirror &amp; Timer lalu klik <strong>Ambil Foto</strong> (bisa Foto Ulang)</span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--pink);">●</span> Pilih mode edit <strong>Template</strong> instan atau <strong>Manual</strong></span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--tomato);">●</span> Seret stiker sesukamu lalu lanjut ke Unduh &amp; Kirim</span>
+        </div>
+      </div>
+
+      <div class="p2-layout">
+        <!-- Left: Camera / Canvas Stage -->
+        <div class="patch-card stage-card">
+          <div class="stage-header">
+            <div class="phase-toggle">
+              <button type="button" class="phase-btn active" id="phaseCamBtn">📸 Kamera</button>
+              <button type="button" class="phase-btn" id="phaseEditBtn" disabled>🎨 Edit Foto</button>
+            </div>
+            <div style="font-size:0.78rem;font-weight:600;color:var(--muted);" id="stageStatusText">Siap memotret</div>
+          </div>
+
+          <!-- Camera View -->
+          <div id="cameraViewWrap" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="camera-stage">
+              <video id="videoEl" autoplay playsinline muted class="mirrored"></video>
+              <div class="live-badge" id="liveBadge">
+                <span class="live-dot"></span>
+                <span>KAMERA AKTIF</span>
+              </div>
+              <div class="pose-counter-pill" id="poseCounterPill">Pose 1 / 3</div>
+              <div class="countdown-overlay" id="countdownOverlay">3</div>
+              <div class="flash-overlay" id="flashOverlay"></div>
+
+              <div class="camera-fallback hidden" id="cameraFallback">
+                <div style="font-size:2.4rem;">📷</div>
+                <div class="font-display" style="font-size:1.15rem;font-weight:700;">Kamera belum diizinkan / tidak tersedia</div>
+                <p style="font-size:0.84rem;margin:0;max-width:34ch;opacity:0.9;" id="fallbackReason">
+                  Kamu tetap bisa mencoba seluruh fitur photobox dengan mengunggah foto atau memakai pose demo.
+                </p>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+                  <button type="button" class="btn btn-mint" id="btnRetryCamera">Coba Kamera Lagi</button>
+                  <button type="button" class="btn btn-primary" id="btnUseDemo">Gunakan Pose Demo</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="cam-toolbar">
+              <div class="cam-group">
+                <button type="button" class="icon-pill active" id="btnMirror" title="Balik kiri-kanan kamera">
+                  <span>⇄</span>
+                  <span id="mirrorText">Mirror: ON</span>
+                </button>
+                <button type="button" class="icon-pill" id="btnSwitchCam" title="Ganti kamera depan/belakang">
+                  <span>🔄</span>
+                  <span>Ganti Kamera</span>
+                </button>
+                <select class="timer-select" id="timerSelect" aria-label="Timer jepret">
+                  <option value="0">Timer: Langsung</option>
+                  <option value="3" selected>Timer: 3 Detik</option>
+                  <option value="5">Timer: 5 Detik</option>
+                </select>
+              </div>
+              <div class="cam-group">
+                <label class="icon-pill" style="cursor:pointer;">
+                  <span>📁</span>
+                  <span>Unggah</span>
+                  <input type="file" id="uploadPhotoInput" accept="image/*" multiple class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <div class="shutter-row">
+              <button type="button" class="btn btn-primary shutter-btn" id="btnShutter">📸 Ambil Foto</button>
+              <button type="button" class="btn btn-soft" id="btnRetakeLast" disabled>↺ Foto Ulang</button>
+              <button type="button" class="btn btn-mint" id="btnGoToEditFromCam" disabled>Edit Hasil →</button>
+            </div>
+          </div>
+
+          <!-- Edit Mode Canvas View -->
+          <div id="editCanvasWrap" class="hidden" style="flex-direction:column;gap:12px;">
+            <div class="canvas-stage">
+              <canvas id="editorCanvas" width="760" height="1060"></canvas>
+              <div class="drag-hint">💡 Seret stiker langsung di atas foto untuk memindahkannya!</div>
+            </div>
+            <div class="shutter-row">
+              <button type="button" class="btn btn-tomato" id="btnRetakeAllFromEdit">↺ Foto Ulang Semua</button>
+              <button type="button" class="btn btn-soft" id="btnBackToCam">+ Tambah / Ulang Pose</button>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;position:relative;z-index:1;">
+            <div class="pose-slots" id="poseSlotsContainer"></div>
+            <span style="font-size:0.74rem;color:var(--muted);">Klik × untuk foto ulang pose tertentu</span>
+          </div>
+        </div>
+
+        <!-- Right: Edit Panel (Template & Manual) -->
+        <aside class="patch-card editor-panel">
+          <div style="position:relative;z-index:1;">
+            <h2 class="section-heading" style="font-size:1.2rem;">Studio Edit P.DDD</h2>
+            <p class="section-sub">Pilih <strong>Template</strong> siap pakai atau atur sendiri di mode <strong>Manual</strong>.</p>
+          </div>
+
+          <div class="edit-mode-switch" role="tablist" aria-label="Mode Pengeditan">
+            <button type="button" class="edit-mode-btn active" id="modeTemplateBtn">✨ Template</button>
+            <button type="button" class="edit-mode-btn" id="modeManualBtn">🛠 Manual</button>
+          </div>
+
+          <!-- TEMPLATE PANEL -->
+          <div id="templateModePane" style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;">
+            <div class="template-grid" id="templateGrid"></div>
+            <button type="button" class="btn btn-soft" id="btnResetTemplate" style="padding:8px 12px;font-size:0.8rem;">
+              Bersihkan Stiker Template
+            </button>
+          </div>
+
+          <!-- MANUAL PANEL -->
+          <div id="manualModePane" class="hidden" style="display:flex;flex-direction:column;gap:11px;position:relative;z-index:1;">
+            <div class="editor-tabs" role="tablist">
+              <button type="button" class="ed-tab active" data-tab="frame">Frame</button>
+              <button type="button" class="ed-tab" data-tab="filter">Filter</button>
+              <button type="button" class="ed-tab" data-tab="sticker">Stiker</button>
+              <button type="button" class="ed-tab" data-tab="text">Teks</button>
+            </div>
+
+            <!-- Tab: Frame -->
+            <div class="ed-pane active" id="pane-frame">
+              <div class="swatch-grid" id="frameOptions"></div>
+              <div class="field-group" style="margin-top:2px;">
+                <label class="field-label" style="justify-content:flex-start;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="chkStitchBorder" checked />
+                  <span>Tampilkan aksen jahitan / rajutan</span>
+                </label>
+                <label class="field-label" style="justify-content:flex-start;gap:8px;cursor:pointer;">
+                  <input type="checkbox" id="chkShowDate" checked />
+                  <span>Tampilkan tanggal otomatis</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tab: Filter -->
+            <div class="ed-pane" id="pane-filter">
+              <div class="filter-grid" id="filterOptions"></div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Kecerahan</span><span id="valBright">100%</span></div>
+                <input type="range" id="rngBright" min="60" max="150" value="100" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Kontras</span><span id="valContrast">100%</span></div>
+                <input type="range" id="rngContrast" min="60" max="150" value="100" />
+              </div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Saturasi</span><span id="valSat">100%</span></div>
+                <input type="range" id="rngSat" min="0" max="180" value="100" />
+              </div>
+              <button type="button" class="btn btn-soft" id="btnResetAdjust" style="padding:8px 12px;font-size:0.8rem;">
+                Reset Efek Warna
+              </button>
+            </div>
+
+            <!-- Tab: Sticker -->
+            <div class="ed-pane" id="pane-sticker">
+              <div style="font-size:0.75rem;color:var(--muted);">Klik emoji atau patch bordir untuk menambahkan ke foto:</div>
+              <div class="sticker-grid" id="stickerPalette"></div>
+              <div class="sticker-badge-wrap" id="stickerBadgePalette"></div>
+              <div class="slider-row">
+                <div class="slider-head"><span>Ukuran Stiker Terpilih</span><span id="valStickerSize">1.0x</span></div>
+                <input type="range" id="rngStickerSize" min="0.5" max="2.0" step="0.1" value="1.0" />
+              </div>
+              <div class="sticker-actions">
+                <button type="button" class="btn btn-soft" id="btnDelSelectedSticker" style="padding:7px 10px;font-size:0.78rem;flex:1;">Hapus Terpilih</button>
+                <button type="button" class="btn btn-soft" id="btnClearStickers" style="padding:7px 10px;font-size:0.78rem;flex:1;">Bersihkan Semua</button>
+              </div>
+            </div>
+
+            <!-- Tab: Text -->
+            <div class="ed-pane" id="pane-text">
+              <div class="field-group">
+                <label class="field-label" for="inputCaption">Caption di Bawah Foto</label>
+                <input class="field-input" id="inputCaption" type="text" value="P.DDD" maxlength="32" placeholder="Tulis pesan lucu..." />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="inputSubCaption">Sub-teks / Lokasi</label>
+                <input class="field-input" id="inputSubCaption" type="text" placeholder="Contoh: Solo • Bestie Day" maxlength="40" />
+              </div>
+              <div class="field-group">
+                <span class="field-label">Pilih Font Caption</span>
+                <div class="font-grid" id="fontOptions"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:1px;background:rgba(23,79,117,0.14);position:relative;z-index:1;"></div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;position:relative;z-index:1;">
+            <button type="button" class="btn btn-primary btn-full" id="btnFinishEdit" disabled>Lanjut ke Unduh &amp; Kirim →</button>
+            <button type="button" class="btn btn-soft btn-full" id="btnBackToP1">← Ubah Email Penerima</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- STEP 3: DOWNLOAD & GMAIL -->
+    <section class="page-panel" id="page3">
+      <div class="guide-strip">
+        <span class="guide-title">Langkah-langkah</span>
+        <div class="guide-steps">
+          <span class="guide-step"><span class="guide-badge" style="background:var(--mint);color:var(--denim-dark);">●</span> Cek pratinjau hasil HD &amp; email tujuan</span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--pink);">●</span> Klik <strong>Unduh PNG HD</strong> atau <strong>Animasi GIF</strong></span>
+          <span class="guide-step"><span class="guide-badge" style="background:var(--tomato);">●</span> Klik <strong>Kirim ke Gmail</strong> lalu lampirkan file &amp; beri ulasan :D</span>
+        </div>
+      </div>
+
+      <div class="p3-grid">
+        <div class="patch-card result-preview-card">
+          <div style="width:100%;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1;">
+            <h2 class="section-heading" style="font-size:1.2rem;margin:0;">Hasil Akhir HD</h2>
+            <span class="embroidered-badge" style="font-size:0.68rem;">SIAP DIUNDUH</span>
+          </div>
+          <div class="result-img-wrap">
+            <img id="finalPreviewImg" alt="Hasil akhir photobox DDD" />
+          </div>
+          <div class="gif-status" id="gifStatus">
+            <span>🎞️</span>
+            <span id="gifStatusText">Menyiapkan animasi GIF...</span>
+          </div>
+        </div>
+
+        <div class="patch-card export-card">
+          <div style="position:relative;z-index:1;">
+            <h2 class="section-heading">Unduh &amp; Kirim Gmail</h2>
+            <p class="section-sub">Simpan fotomu dalam kualitas HD atau animasi GIF, lalu kirimkan ke alamat Gmail yang sudah kamu isi.</p>
+          </div>
+
+          <div class="recipient-box">
+            <div class="recipient-info">
+              <div class="recipient-label">Dikirim ke Gmail</div>
+              <div class="recipient-email" id="summaryEmail">-</div>
+              <div class="recipient-name" id="summaryName">-</div>
+            </div>
+            <button type="button" class="btn btn-soft" id="btnQuickEditEmail" style="padding:8px 12px;font-size:0.78rem;">Ubah</button>
+          </div>
+
+          <div class="action-stack">
+            <button type="button" class="btn btn-mint btn-full" id="btnDownloadPNG">⬇ Unduh Foto HD (PNG)</button>
+            <button type="button" class="btn btn-denim btn-full" id="btnDownloadGIF">🎞️ Unduh Animasi (GIF)</button>
+            <button type="button" class="btn btn-primary btn-full" id="btnSendGmail">✉️ Kirim ke Gmail Sekarang</button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button type="button" class="btn btn-soft" id="btnMailtoFallback" style="font-size:0.82rem;padding:10px;">📧 Aplikasi Email</button>
+              <button type="button" class="btn btn-soft" id="btnCopyMessage" style="font-size:0.82rem;padding:10px;">📋 Salin Pesan</button>
+            </div>
+          </div>
+
+          <div class="note-banner">
+            <strong>Kirim &amp; Server Data:</strong> Klik <em>Kirim ke Gmail Sekarang</em> untuk mengunduh foto otomatis &amp; membuka komposer Gmail yang sudah terisi (tinggal lampirkan file fotonya). Untuk input data ke server drive gunakan
+            <a href="https://drive.google.com/drive/folders/1XA4hUtl1iZ0_3_yFnGWv2JYaYI6C57lH?usp=sharing" target="_blank" rel="noopener noreferrer" style="color:var(--denim);font-weight:700;">Folder Google Drive ini</a>.
+          </div>
+
+          <div class="nav-bottom-row">
+            <button type="button" class="btn btn-soft" id="btnBackToEdit" style="flex:1;">← Edit Lagi</button>
+            <button type="button" class="btn btn-tomato" id="btnRetakeSession" style="flex:1;">↺ Foto Ulang</button>
+            <button type="button" class="btn btn-soft" id="btnNewSession" style="flex:1;">+ Sesi Baru</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Review & Drive Link Strip -->
+    <footer class="review-banner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span style="font-size:1.35rem;">💌</span>
+        <div>
+          <div class="font-display" style="font-weight:700;font-size:0.95rem;color:var(--denim);">Suka pakai P.DDD Photobox?</div>
+          <div style="font-size:0.78rem;color:var(--muted);">Beri ulasan singkatmu atau kirim data melalui tautan Drive yang tersedia.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-mint" id="btnFooterReview" style="padding:9px 14px;font-size:0.84rem;">⭐ Tulis Ulasan</button>
+        <a class="btn btn-soft" href="https://drive.google.com/drive/folders/1XA4hUtl1iZ0_3_yFnGWv2JYaYI6C57lH?usp=sharing" target="_blank" rel="noopener noreferrer" style="padding:9px 14px;font-size:0.84rem;">📁 Drive Server</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ABOUT ME MODAL -->
+  <div class="modal-backdrop" id="aboutModal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h3 class="section-heading" id="aboutTitle" style="margin:0;font-size:1.25rem;">About Us — P.DDD Photobox</h3>
+        <button type="button" class="icon-pill" id="btnCloseAbout">✕ Tutup</button>
+      </div>
+      <p class="section-sub" style="font-size:0.87rem;line-height:1.58;color:var(--ink);">
+        Halo! <strong>P.DDD (Photobox Deswinda Daveka Diandra)</strong> adalah website photobox interaktif bernuansa <em>denim, patch bordir, dan rajut pastel</em> yang dibuat oleh <strong>3 orang</strong> agar siapa saja bisa mengabadikan momen seru secara gratis, cepat, tanpa iklan, dan tanpa perlu membuat akun.
+      </p>
+      <div class="team-grid">
+        <div class="team-card" style="background:rgba(245,162,185,0.38);">
+          <div style="font-size:1.5rem;">💼</div>
+          <div class="team-name">Diandra</div>
+          <span class="team-role">Hustler</span>
+          <div class="team-desc">Mengatur strategi, konsep produk, riset responden, &amp; alur pengguna.</div>
+        </div>
+        <div class="team-card" style="background:rgba(152,217,190,0.42);">
+          <div style="font-size:1.5rem;">🎨</div>
+          <div class="team-name">Deswinda</div>
+          <span class="team-role">Hipster</span>
+          <div class="team-desc">Merancang visual colorful, palet warna, frame rajut, stiker, &amp; UI/UX.</div>
+        </div>
+        <div class="team-card" style="background:rgba(23,79,117,0.14);">
+          <div style="font-size:1.5rem;">💻</div>
+          <div class="team-name">Daveka</div>
+          <span class="team-role">Hacker</span>
+          <div class="team-desc">Membangun fitur kamera, editor canvas, export HD/GIF, &amp; integrasi Gmail.</div>
+        </div>
+      </div>
+      <ul class="insight-list">
+        <li class="insight-item"><strong>Dirancang dari Masukan Responden:</strong> Tampilan colorful namun tetap rapi, template instan &amp; edit manual, frame rajut estetik, 30+ stiker, pilihan font caption, tombol mirror &amp; timer, serta tanpa iklan/login.</li>
+        <li class="insight-item"><strong>Privasi &amp; Penyimpanan:</strong> Foto diproses langsung di browser perangkatmu. Folder Google Drive digunakan untuk kebutuhan input server/arsip, dan ulasan pengguna dikumpulkan melalui Google Form.</li>
+      </ul>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn btn-denim" href="https://drive.google.com/drive/folders/1XA4hUtl1iZ0_3_yFnGWv2JYaYI6C57lH?usp=sharing" target="_blank" rel="noopener noreferrer" style="flex:1;font-size:0.84rem;">📁 Buka Drive Server</a>
+        <a class="btn btn-mint" href="https://docs.google.com/forms/d/e/1FAIpQLSeN1ARjm0vqdh2Y9427vzuaSscTSfHmaTG_lX9cVldcdEwLsA/viewform?usp=publish-editor" target="_blank" rel="noopener noreferrer" style="flex:1;font-size:0.84rem;">📝 Isi Form Ulasan</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- REVIEW MODAL -->
+  <div class="modal-backdrop" id="reviewModal" role="dialog" aria-modal="true" aria-labelledby="reviewTitle">
+    <div class="modal-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+        <h3 class="section-heading" id="reviewTitle" style="margin:0;font-size:1.25rem;">Ulasan P.DDD Photobox :D</h3>
+        <button type="button" class="icon-pill" id="btnCloseReview">✕ Tutup</button>
+      </div>
+      <p class="section-sub">Tulis penilaianmu di bawah! Ulasan tersimpan di perangkat ini dan bisa langsung disalin &amp; dikirim ke Google Form ulasan.</p>
+
+      <form id="reviewForm" style="display:flex;flex-direction:column;gap:10px;">
+        <div>
+          <span class="field-label" style="margin-bottom:4px;">Rating</span>
+          <div class="star-row" id="starPicker" aria-label="Pilih rating bintang">
+            <button type="button" class="star-btn active" data-star="1">★</button>
+            <button type="button" class="star-btn active" data-star="2">★</button>
+            <button type="button" class="star-btn active" data-star="3">★</button>
+            <button type="button" class="star-btn active" data-star="4">★</button>
+            <button type="button" class="star-btn active" data-star="5">★</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="revName">Nama / Inisial</label>
+          <input class="field-input" id="revName" type="text" placeholder="Contoh: Raka" maxlength="30" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="revComment">Komentar / Saran</label>
+          <textarea class="field-textarea" id="revComment" placeholder="Frame rajutnya lucu banget! ..." maxlength="240" required></textarea>
+        </div>
+       <div style="display:grid1fr;gap:8px;">
+  <button type="submit" class="btn btn-primary" style="font-size:0.84rem;">💾 Simpan &amp; Salin</button>
+</div>
+      </form>
+
+      <div style="height:1px;background:rgba(23,79,117,0.14);"></div>
+      <div class="field-label">Ulasan Terbaru</div>
+      <div class="review-list" id="reviewList"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+      const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxsfRJcs_GWhscqLk45JwvDiXiQuirjIj8i59io6zBipbi9O6TLXyaYPf-M0Q-UsCkzYQ/exec'
+      const API_TOKEN = 'PDDD_SECRET_2026';
+      // ============================================================
+      // CONFIG: FRAMES (including Rajut/Knitted!), FILTERS, FONTS, STICKERS, TEMPLATES
+      // ============================================================
+      const FRAMES = [
+        { id: 'ivory', name: 'Warm Ivory', bg: '#F3F0E9', stitch: '#174F75', text: '#174F75', sub: '#E982AA', accent: '#98D9BE', knit: false },
+        { id: 'denim', name: 'Denim Blue', bg: '#174F75', stitch: '#F5A2B9', text: '#F3F0E9', sub: '#98D9BE', accent: '#E982AA', knit: false },
+        { id: 'pink', name: 'Candy Pink', bg: '#E982AA', stitch: '#FFFFFF', text: '#174F75', sub: '#FFFFFF', accent: '#98D9BE', knit: false },
+        { id: 'mint', name: 'Mint Green', bg: '#98D9BE', stitch: '#174F75', text: '#174F75', sub: '#E94E35', accent: '#F5A2B9', knit: false },
+        { id: 'tomato', name: 'Tomato Red', bg: '#E94E35', stitch: '#F3F0E9', text: '#F3F0E9', sub: '#98D9BE', accent: '#F5A2B9', knit: false },
+        { id: 'blush', name: 'Soft Blush', bg: '#F5A2B9', stitch: '#174F75', text: '#174F75', sub: '#FFFFFF', accent: '#174F75', knit: false },
+        { id: 'knit_mint', name: '🧶 Rajut Mint', bg: '#98D9BE', stitch: '#174F75', text: '#174F75', sub: '#E94E35', accent: '#E982AA', knit: true, yarnLight: '#B8EAD6', yarnDark: '#69BC9A' },
+        { id: 'knit_pink', name: '🧶 Rajut Candy', bg: '#F5A2B9', stitch: '#174F75', text: '#174F75', sub: '#FFFFFF', accent: '#174F75', knit: true, yarnLight: '#FCC0D1', yarnDark: '#D87495' },
+        { id: 'knit_denim', name: '🧶 Rajut Denim', bg: '#174F75', stitch: '#F3F0E9', text: '#F3F0E9', sub: '#98D9BE', accent: '#E982AA', knit: true, yarnLight: '#286E9E', yarnDark: '#0F3652' },
+        { id: 'knit_ivory', name: '🧶 Rajut Ivory', bg: '#F3F0E9', stitch: '#E94E35', text: '#174F75', sub: '#E982AA', accent: '#98D9BE', knit: true, yarnLight: '#FFFFFF', yarnDark: '#D8D1C2' }
+      ];
+
+      const FILTERS = [
+        { id: 'normal', name: 'Normal', css: '' },
+        { id: 'softpink', name: 'Soft Pink', css: 'sepia(0.14) saturate(1.18) brightness(1.06) hue-rotate(-14deg)' },
+        { id: 'mintfresh', name: 'Mint Fresh', css: 'contrast(0.98) brightness(1.06) saturate(1.08) hue-rotate(8deg)' },
+        { id: 'vintage', name: 'Vintage', css: 'sepia(0.35) contrast(1.08) brightness(0.98)' },
+        { id: 'bw', name: 'B&W', css: 'grayscale(1) contrast(1.12)' },
+        { id: 'warm', name: 'Warm Glow', css: 'sepia(0.22) saturate(1.25) brightness(1.05)' },
+        { id: 'cool', name: 'Denim Cool', css: 'saturate(0.92) contrast(1.06) hue-rotate(18deg) brightness(1.02)' }
+      ];
+
+      const CAPTION_FONTS = [
+        { id: 'Fredoka', label: 'Fredoka', css: "'Fredoka', sans-serif" },
+        { id: 'Pacifico', label: 'Pacifico', css: "'Pacifico', cursive" },
+        { id: 'Patrick Hand', label: 'Handwritten', css: "'Patrick Hand', cursive" },
+        { id: 'Playfair Display', label: 'Editorial', css: "'Playfair Display', serif" },
+        { id: 'Space Mono', label: 'Retro Mono', css: "'Space Mono', monospace" },
+        { id: 'Inter', label: 'Clean Sans', css: "'Inter', sans-serif" }
+      ];
+
+      const STICKER_EMOJIS = [
+        '💖', '⭐', '🌸', '🎀', '✨', '🦋', '🍓', '😎', '🫶', '💌',
+        '🍒', '🌈', '🧸', '🧶', '🌷', '🍭', '🧁', '🐱', '🐰', '🐼',
+        '💫', '🔥', '👑', '🕶️', '📸', '🎞️', '💐', '🍑', '🍀', '☀️'
+      ];
+
+      const STICKER_BADGES = [
+        { text: 'P.DDD CLUB', bg: '#98D9BE', fg: '#174F75' },
+        { text: 'BESTIE', bg: '#E982AA', fg: '#FFFFFF' },
+        { text: 'SO CUTE ★', bg: '#174F75', fg: '#F3F0E9' },
+        { text: 'Y2K VIBES', bg: '#E94E35', fg: '#FFFFFF' },
+        { text: 'OH SNAP!', bg: '#F5A2B9', fg: '#174F75' },
+        { text: 'SELFIE TIME', bg: '#F3F0E9', fg: '#174F75' },
+        { text: 'CUTIE PIE', bg: '#E982AA', fg: '#174F75' }
+      ];
+
+      const TEMPLATES = [
+        {
+          id: 'rajut_manis',
+          name: 'Rajut Manis',
+          desc: 'Rajut Pink + Soft Pink + pita & hati',
+          previewBg: 'linear-gradient(135deg,#F5A2B9,#E982AA)',
+          previewIcons: '🧶 🎀',
+          frameId: 'knit_pink',
+          filterId: 'softpink',
+          caption: 'SO SWEET',
+          fontId: 'Pacifico',
+          stickers: [
+            { type: 'emoji', value: '🎀', rx: 0.14, ry: 0.09, scale: 1.0, rot: -12 },
+            { type: 'emoji', value: '💖', rx: 0.86, ry: 0.14, scale: 0.9, rot: 10 },
+            { type: 'badge', value: 'CUTIE PIE', bg: '#98D9BE', fg: '#174F75', rx: 0.78, ry: 0.82, scale: 0.95, rot: -6 }
+          ]
+        },
+        {
+          id: 'mint_knit',
+          name: 'Rajut Mint',
+          desc: 'Rajut Mint + Fresh + patch DDD',
+          previewBg: 'linear-gradient(135deg,#98D9BE,#6CC29F)',
+          previewIcons: '🧶 ✨',
+          frameId: 'knit_mint',
+          filterId: 'mintfresh',
+          caption: 'P.DDD',
+          fontId: 'Fredoka',
+          stickers: [
+            { type: 'emoji', value: '✨', rx: 0.15, ry: 0.12, scale: 0.95, rot: -8 },
+            { type: 'emoji', value: '🧸', rx: 0.85, ry: 0.78, scale: 1.0, rot: 8 },
+            { type: 'badge', value: 'P.DDD CLUB', bg: '#E982AA', fg: '#FFFFFF', rx: 0.24, ry: 0.82, scale: 0.95, rot: -5 }
+          ]
+        },
+        {
+          id: 'denim_retro',
+          name: 'Denim Retro',
+          desc: 'Rajut Denim + Cool + bintang Y2K',
+          previewBg: 'linear-gradient(135deg,#174F75,#286E9E)',
+          previewIcons: '👖 ⭐',
+          frameId: 'knit_denim',
+          filterId: 'cool',
+          caption: 'BESTIE DAY',
+          fontId: 'Space Mono',
+          stickers: [
+            { type: 'emoji', value: '⭐', rx: 0.14, ry: 0.15, scale: 0.95, rot: -15 },
+            { type: 'emoji', value: '📸', rx: 0.86, ry: 0.15, scale: 0.9, rot: 12 },
+            { type: 'badge', value: 'Y2K VIBES', bg: '#E94E35', fg: '#FFFFFF', rx: 0.75, ry: 0.82, scale: 0.95, rot: 6 }
+          ]
+        },
+        {
+          id: 'tomato_pop',
+          name: 'Tomato Pop',
+          desc: 'Tomato Red + Warm Glow + ceria',
+          previewBg: 'linear-gradient(135deg,#E94E35,#F5A2B9)',
+          previewIcons: '🍒 🔥',
+          frameId: 'tomato',
+          filterId: 'warm',
+          caption: 'OH SNAP!',
+          fontId: 'Fredoka',
+          stickers: [
+            { type: 'emoji', value: '🍒', rx: 0.85, ry: 0.12, scale: 1.0, rot: 10 },
+            { type: 'emoji', value: '💫', rx: 0.16, ry: 0.82, scale: 1.0, rot: -10 },
+            { type: 'badge', value: 'SO CUTE ★', bg: '#98D9BE', fg: '#174F75', rx: 0.72, ry: 0.82, scale: 0.9, rot: -5 }
+          ]
+        },
+        {
+          id: 'ivory_cozy',
+          name: 'Rajut Cozy',
+          desc: 'Rajut Ivory + Vintage + handwritten',
+          previewBg: 'linear-gradient(135deg,#F3F0E9,#E2DACB)',
+          previewIcons: '🌷 💌',
+          frameId: 'knit_ivory',
+          filterId: 'vintage',
+          caption: 'Sweet Memories',
+          fontId: 'Patrick Hand',
+          stickers: [
+            { type: 'emoji', value: '🌷', rx: 0.14, ry: 0.12, scale: 0.95, rot: -12 },
+            { type: 'emoji', value: '💌', rx: 0.84, ry: 0.82, scale: 0.95, rot: 9 }
+          ]
+        },
+        {
+          id: 'classic_bw',
+          name: 'Editorial B&W',
+          desc: 'Denim Frame + Hitam Putih klasik',
+          previewBg: 'linear-gradient(135deg,#2C3E50,#95A5A6)',
+          previewIcons: '🎞️ 👑',
+          frameId: 'ivory',
+          filterId: 'bw',
+          caption: 'TIMELESS',
+          fontId: 'Playfair Display',
+          stickers: [
+            { type: 'emoji', value: '👑', rx: 0.5, ry: 0.08, scale: 0.95, rot: 0 },
+            { type: 'emoji', value: '🎞️', rx: 0.86, ry: 0.84, scale: 0.9, rot: 10 }
+          ]
+        }
+      ];
+
+      // ============================================================
+      // STATE
+      // ============================================================
+      const state = {
+        step: 1,
+        phase: 'cam',
+        editMode: 'template', // 'template' | 'manual'
+        activeTemplateId: 'mint_knit',
+        name: '',
+        email: '',
+        poseCount: 3,
+        photos: [],
+        mirror: true,
+        facingMode: 'user',
+        soundOn: true,
+        stream: null,
+        countdownActive: false,
+        frameId: 'knit_mint',
+        showStitch: true,
+        showDate: true,
+        filterId: 'mintfresh',
+        brightness: 100,
+        contrast: 100,
+        saturation: 100,
+        caption: 'P.DDD',
+        subCaption: '',
+        captionFont: 'Fredoka',
+        stickers: [],
+        selectedStickerId: null,
+        finalDataUrl: '',
+        imageCache: new Map(),
+        reviewRating: 5,
+        reviews: [
+          { name: 'Nadia', rating: 5, comment: 'Frame rajutnya gemes banget, langsung pakai template aja cepet!' },
+          { name: 'Bima', rating: 5, comment: 'Enak nggak ada iklan & nggak ribet bikin akun.' }
+        ]
+      };
+
+      let dragInfo = null;
+      let countdownTimer = null;
+      let toastTimer = null;
+
+      // ============================================================
+      // DOM
+      // ============================================================
+      const $ = (id) => document.getElementById(id);
+
+      const page1 = $('page1');
+      const page2 = $('page2');
+      const page3 = $('page3');
+      const stepBtn1 = $('stepBtn1');
+      const stepBtn2 = $('stepBtn2');
+      const stepBtn3 = $('stepBtn3');
+
+      const infoForm = $('infoForm');
+      const inputName = $('inputName');
+      const inputEmail = $('inputEmail');
+      const emailError = $('emailError');
+
+      const videoEl = $('videoEl');
+      const liveBadge = $('liveBadge');
+      const cameraFallback = $('cameraFallback');
+      const fallbackReason = $('fallbackReason');
+      const poseCounterPill = $('poseCounterPill');
+      const countdownOverlay = $('countdownOverlay');
+      const flashOverlay = $('flashOverlay');
+      const stageStatusText = $('stageStatusText');
+
+      const cameraViewWrap = $('cameraViewWrap');
+      const editCanvasWrap = $('editCanvasWrap');
+      const phaseCamBtn = $('phaseCamBtn');
+      const phaseEditBtn = $('phaseEditBtn');
+
+      const btnMirror = $('btnMirror');
+      const mirrorText = $('mirrorText');
+      const btnSwitchCam = $('btnSwitchCam');
+      const timerSelect = $('timerSelect');
+      const uploadPhotoInput = $('uploadPhotoInput');
+      const btnShutter = $('btnShutter');
+      const btnRetakeLast = $('btnRetakeLast');
+      const btnGoToEditFromCam = $('btnGoToEditFromCam');
+      const btnFinishEdit = $('btnFinishEdit');
+
+      const editorCanvas = $('editorCanvas');
+      const editorCtx = editorCanvas.getContext('2d');
+      const poseSlotsContainer = $('poseSlotsContainer');
+
+      const finalPreviewImg = $('finalPreviewImg');
+      const summaryEmail = $('summaryEmail');
+      const summaryName = $('summaryName');
+      const gifStatus = $('gifStatus');
+      const gifStatusText = $('gifStatusText');
+
+      // ============================================================
+      // HELPERS
+      // ============================================================
+      function showToast(msg, duration = 2800) {
+        const toast = $('toast');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+      }
+
+      function savePrefs() {
+        try {
+          localStorage.setItem('pddd_photobox_prefs', JSON.stringify({
+            name: state.name,
+            email: state.email,
+            poseCount: state.poseCount,
+            mirror: state.mirror,
+            reviews: state.reviews.slice(0, 20)
+          }));
+        } catch (e) {}
+      }
+
+      function loadPrefs() {
+        try {
+          const raw = localStorage.getItem('pddd_photobox_prefs');
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (data.name) { state.name = data.name; inputName.value = data.name; }
+          if (data.email) { state.email = data.email; inputEmail.value = data.email; }
+          if ([1, 3, 4].includes(data.poseCount)) state.poseCount = data.poseCount;
+          if (typeof data.mirror === 'boolean') state.mirror = data.mirror;
+          if (Array.isArray(data.reviews) && data.reviews.length) state.reviews = data.reviews;
+        } catch (e) {}
+      }
+
+      function isValidEmail(val) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val.trim());
+      }
+
+      function playTone(type) {
+        if (!state.soundOn) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          if (type === 'beep') {
+            osc.frequency.value = 660;
+            gain.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.13);
+          } else {
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.18, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.1);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.11);
+          }
+          setTimeout(() => { try { ctx.close(); } catch (e) {} }, 250);
+        } catch (e) {}
+      }
+
+      function getCurrentDateFormatted() {
+        const now = new Date();
+        try {
+          return now.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
+        } catch (e) {
+          return now.toISOString().slice(0, 10);
+        }
+      }
+
+      function loadImage(src) {
+        if (state.imageCache.has(src)) return Promise.resolve(state.imageCache.get(src));
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => { state.imageCache.set(src, img); resolve(img); };
+          img.onerror = reject;
+          img.src = src;
+        });
+      }
+
+      // ============================================================
+      // NAVIGATION
+      // ============================================================
+      function updateStepperUI() {
+        [page1, page2, page3].forEach((p, idx) => p.classList.toggle('active', state.step === idx + 1));
+        [stepBtn1, stepBtn2, stepBtn3].forEach((b, idx) => {
+          const s = idx + 1;
+          b.classList.toggle('active', state.step === s);
+          b.classList.toggle('done', s < state.step);
+        });
+        stepBtn3.disabled = state.photos.length === 0;
+      }
+
+      function goToStep(step) {
+        if (step === 2 && !isValidEmail(inputEmail.value)) {
+          inputEmail.classList.add('invalid');
+          emailError.classList.add('show');
+          inputEmail.focus();
+          showToast('Isi alamat Gmail dulu sebelum lanjut.');
+          return;
+        }
+        if (step === 3 && state.photos.length === 0) {
+          showToast('Ambil minimal 1 foto terlebih dahulu!');
+          return;
+        }
+        if (step === 1) stopCamera();
+
+        state.step = step;
+        updateStepperUI();
+
+        if (step === 2) {
+          state.name = inputName.value.trim() || 'Momen Spesial';
+          state.email = inputEmail.value.trim();
+          savePrefs();
+          updatePoseSlotsUI();
+          setPhase(state.phase);
+        } else if (step === 3) {
+          stopCamera();
+          state.name = inputName.value.trim() || 'Momen Spesial';
+          state.email = inputEmail.value.trim();
+          summaryEmail.textContent = state.email;
+          summaryName.textContent = state.name + ' • Mode ' + (state.poseCount === 1 ? 'Single' : `Strip ${state.poseCount}`);
+          renderEditorCanvas(true).then(() => {
+            state.finalDataUrl = editorCanvas.toDataURL('image/png', 1.0);
+            finalPreviewImg.src = state.finalDataUrl;
+          });
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      // ============================================================
+      // CAMERA
+      // ============================================================
+      async function startCamera() {
+        if (state.stream) return;
+        cameraFallback.classList.add('hidden');
+        liveBadge.classList.remove('hidden');
+
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          showCameraFallback('Browser ini tidak mendukung akses kamera langsung. Gunakan tombol Unggah atau Pose Demo.');
+          return;
+        }
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: state.facingMode }, width: { ideal: 1280 }, height: { ideal: 960 } },
+            audio: false
+          });
+          state.stream = stream;
+          videoEl.srcObject = stream;
+          videoEl.classList.toggle('mirrored', state.mirror);
+          await videoEl.play().catch(() => {});
+          stageStatusText.textContent = 'Kamera siap digunakan';
+        } catch (err) {
+          showCameraFallback('Izin kamera belum diberikan atau tidak ditemukan perangkat kamera. Kamu tetap bisa mengunggah foto atau mencoba Pose Demo.');
+        }
+      }
+
+      function stopCamera() {
+        if (state.stream) {
+          state.stream.getTracks().forEach((t) => t.stop());
+          state.stream = null;
+        }
+        videoEl.srcObject = null;
+      }
+
+      function showCameraFallback(reason) {
+        fallbackReason.textContent = reason;
+        cameraFallback.classList.remove('hidden');
+        liveBadge.classList.add('hidden');
+        stageStatusText.textContent = 'Mode unggah / demo aktif';
+      }
+
+      function updateMirrorUI() {
+        videoEl.classList.toggle('mirrored', state.mirror);
+        btnMirror.classList.toggle('active', state.mirror);
+        mirrorText.textContent = state.mirror ? 'Mirror: ON' : 'Mirror: OFF';
+      }
+
+      function generateDemoPoseDataUrl(poseIndex) {
+        const c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 720;
+        const ctx = c.getContext('2d');
+        const palettes = [
+          ['#98D9BE', '#174F75', '#E982AA', 'Pose Ceria ✌️'],
+          ['#F5A2B9', '#174F75', '#98D9BE', 'Senyum Manis ✨'],
+          ['#174F75', '#98D9BE', '#E94E35', 'Bestie Heart 🫶'],
+          ['#F3F0E9', '#E982AA', '#174F75', 'Candid Lucu ★']
+        ];
+        const [bg1, fg, accent, label] = palettes[poseIndex % palettes.length];
+        const grad = ctx.createLinearGradient(0, 0, c.width, c.height);
+        grad.addColorStop(0, bg1);
+        grad.addColorStop(1, accent);
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, c.width, c.height);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        for (let y = 40; y < c.height; y += 90) {
+          for (let x = 40; x < c.width; x += 90) {
+            ctx.beginPath();
+            ctx.arc(x + ((y / 90) % 2) * 35, y, 14, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.save();
+        ctx.translate(c.width / 2, c.height / 2 + 10);
+        ctx.fillStyle = '#F3F0E9';
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(0, -10, 185, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = fg;
+        ctx.beginPath();
+        ctx.arc(-58, -42, 18, 0, Math.PI * 2);
+        ctx.arc(58, -42, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#F5A2B9';
+        ctx.beginPath();
+        ctx.ellipse(-90, -2, 26, 16, 0, 0, Math.PI * 2);
+        ctx.ellipse(90, -2, 26, 16, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = fg;
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(0, -15, 58, 0.2 * Math.PI, 0.8 * Math.PI);
+        ctx.stroke();
+
+        ctx.fillStyle = '#E94E35';
+        ctx.font = 'bold 64px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('★', -160, -120);
+        ctx.fillStyle = '#98D9BE';
+        ctx.fillText('★', 165, -100);
+        ctx.restore();
+
+        ctx.fillStyle = fg;
+        roundRect(ctx, c.width / 2 - 200, c.height - 110, 400, 64, 32);
+        ctx.fill();
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = '700 32px Fredoka, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(label, c.width / 2, c.height - 78);
+
+        return c.toDataURL('image/png');
+      }
+
+      function captureFrameFromVideo() {
+        if (!state.stream || !videoEl.videoWidth) return generateDemoPoseDataUrl(state.photos.length);
+        const vw = videoEl.videoWidth;
+        const vh = videoEl.videoHeight;
+        const targetRatio = 4 / 3;
+        let sx = 0, sy = 0, sw = vw, sh = vh;
+        if (vw / vh > targetRatio) { sw = vh * targetRatio; sx = (vw - sw) / 2; }
+        else { sh = vw / targetRatio; sy = (vh - sh) / 2; }
+        const c = document.createElement('canvas');
+        c.width = 960;
+        c.height = 720;
+        const ctx = c.getContext('2d');
+        if (state.mirror) { ctx.translate(c.width, 0); ctx.scale(-1, 1); }
+        ctx.drawImage(videoEl, sx, sy, sw, sh, 0, 0, c.width, c.height);
+        return c.toDataURL('image/jpeg', 0.92);
+      }
+
+      function triggerFlash() {
+        flashOverlay.classList.add('flash');
+        setTimeout(() => flashOverlay.classList.remove('flash'), 120);
+      }
+
+      function runShutterWithTimer() {
+        if (state.countdownActive) return;
+        if (state.photos.length >= state.poseCount) {
+          showToast('Semua pose sudah terisi! Klik Edit Hasil atau Foto Ulang.');
+          setPhase('edit');
+          return;
+        }
+        const sec = parseInt(timerSelect.value, 10) || 0;
+        if (sec === 0) { takeOnePhoto(); return; }
+
+        state.countdownActive = true;
+        btnShutter.disabled = true;
+        let remain = sec;
+        countdownOverlay.textContent = remain;
+        countdownOverlay.classList.add('show');
+        playTone('beep');
+
+        clearInterval(countdownTimer);
+        countdownTimer = setInterval(() => {
+          remain -= 1;
+          if (remain <= 0) {
+            clearInterval(countdownTimer);
+            countdownOverlay.classList.remove('show');
+            state.countdownActive = false;
+            btnShutter.disabled = false;
+            takeOnePhoto();
+          } else {
+            countdownOverlay.textContent = remain;
+            playTone('beep');
+          }
+        }, 1000);
+      }
+
+      function takeOnePhoto() {
+        playTone('shutter');
+        triggerFlash();
+        state.photos.push(captureFrameFromVideo());
+        updatePoseSlotsUI();
+        renderEditorCanvas();
+        if (state.photos.length >= state.poseCount) {
+          showToast('Yeay! Semua pose lengkap, lanjut edit yuk!');
+          setTimeout(() => setPhase('edit'), 400);
+        } else {
+          showToast(`Pose ${state.photos.length}/${state.poseCount} tersimpan!`);
+        }
+      }
+
+      function updatePoseSlotsUI() {
+        poseSlotsContainer.innerHTML = '';
+        for (let i = 0; i < state.poseCount; i++) {
+          const slot = document.createElement('div');
+          slot.className = 'pose-slot' + (state.photos[i] ? ' filled' : '');
+          if (state.photos[i]) {
+            const img = document.createElement('img');
+            img.src = state.photos[i];
+            img.alt = `Pose ${i + 1}`;
+            slot.appendChild(img);
+
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'pose-slot-retake';
+            del.title = `Foto ulang pose ${i + 1}`;
+            del.textContent = '×';
+            del.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.photos.splice(i, 1);
+              updatePoseSlotsUI();
+              setPhase('cam');
+              showToast(`Pose ${i + 1} dihapus. Silakan foto ulang.`);
+            });
+            slot.appendChild(del);
+          } else {
+            slot.textContent = `Pose ${i + 1}`;
+          }
+          poseSlotsContainer.appendChild(slot);
+        }
+
+        const nextPose = Math.min(state.photos.length + 1, state.poseCount);
+        poseCounterPill.textContent = state.photos.length >= state.poseCount
+          ? `Lengkap ${state.poseCount}/${state.poseCount}`
+          : `Pose ${nextPose} / ${state.poseCount}`;
+
+        const hasPhotos = state.photos.length > 0;
+        btnRetakeLast.disabled = !hasPhotos;
+        btnGoToEditFromCam.disabled = !hasPhotos;
+        phaseEditBtn.disabled = !hasPhotos;
+        btnFinishEdit.disabled = !hasPhotos;
+        stepBtn3.disabled = !hasPhotos;
+      }
+
+      function setPhase(phase) {
+        state.phase = phase;
+        const isCam = phase === 'cam';
+        phaseCamBtn.classList.toggle('active', isCam);
+        phaseEditBtn.classList.toggle('active', !isCam);
+        cameraViewWrap.classList.toggle('hidden', !isCam);
+        editCanvasWrap.classList.toggle('hidden', isCam);
+        editCanvasWrap.style.display = isCam ? 'none' : 'flex';
+        if (isCam) {
+          stageStatusText.textContent = state.stream ? 'Kamera siap digunakan' : 'Ambil atau unggah foto';
+          startCamera();
+        } else {
+          stageStatusText.textContent = 'Mode edit aktif';
+          renderEditorCanvas();
+        }
+      }
+
+      // ============================================================
+      // CANVAS RENDERING (With Realistic Knitted / Rajut Texture!)
+      // ============================================================
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawKnitTexture(ctx, w, h, frame) {
+        const cellW = 28;
+        const cellH = 22;
+        ctx.lineCap = 'round';
+        for (let y = -cellH; y < h + cellH; y += cellH) {
+          for (let x = -cellW; x < w + cellW; x += cellW) {
+            const offsetX = ((Math.round(y / cellH)) % 2 === 0) ? 0 : cellW * 0.0;
+            const cx = x + offsetX;
+            // Left yarn loop
+            ctx.strokeStyle = frame.yarnLight;
+            ctx.lineWidth = 6.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + 4, y + 3);
+            ctx.lineTo(cx + cellW / 2 - 2, y + cellH - 3);
+            ctx.stroke();
+
+            // Right yarn loop (shadow side)
+            ctx.strokeStyle = frame.yarnDark;
+            ctx.lineWidth = 6.5;
+            ctx.beginPath();
+            ctx.moveTo(cx + cellW - 4, y + 3);
+            ctx.lineTo(cx + cellW / 2 + 2, y + cellH - 3);
+            ctx.stroke();
+
+            // Thin highlight thread
+            ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(cx + 5, y + 4);
+            ctx.lineTo(cx + cellW / 2 - 3, y + cellH - 5);
+            ctx.stroke();
+          }
+        }
+      }
+
+      function getFilterString() {
+        const f = FILTERS.find((x) => x.id === state.filterId) || FILTERS[0];
+        const parts = [];
+        if (f.css) parts.push(f.css);
+        parts.push(`brightness(${state.brightness}%)`);
+        parts.push(`contrast(${state.contrast}%)`);
+        parts.push(`saturate(${state.saturation}%)`);
+        return parts.join(' ');
+      }
+
+      function getCanvasDimensions() {
+        if (state.poseCount === 1) return { w: 960, h: 920 };
+        if (state.poseCount === 3) return { w: 680, h: 1580 };
+        return { w: 640, h: 1860 };
+      }
+
+      function getCaptionFontCss() {
+        const f = CAPTION_FONTS.find((x) => x.id === state.captionFont) || CAPTION_FONTS[0];
+        return f.css;
+      }
+
+      async function renderEditorCanvas(hideSelectionRing = false) {
+        const { w, h } = getCanvasDimensions();
+        if (editorCanvas.width !== w || editorCanvas.height !== h) {
+          editorCanvas.width = w;
+          editorCanvas.height = h;
+        }
+        const ctx = editorCtx;
+        const frame = FRAMES.find((f) => f.id === state.frameId) || FRAMES[0];
+
+        ctx.save();
+        ctx.fillStyle = frame.bg;
+        ctx.fillRect(0, 0, w, h);
+
+        // Realistic Knitted / Rajut yarn loops!
+        if (frame.knit) {
+          drawKnitTexture(ctx, w, h, frame);
+        } else if (frame.id === 'denim') {
+          ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+          ctx.lineWidth = 2;
+          for (let i = -h; i < w + h; i += 14) {
+            ctx.beginPath();
+            ctx.moveTo(i, 0);
+            ctx.lineTo(i - h * 0.4, h);
+            ctx.stroke();
+          }
+        }
+
+        // Dashed stitch border
+        if (state.showStitch) {
+          ctx.strokeStyle = frame.stitch;
+          ctx.lineWidth = 5;
+          ctx.setLineDash([14, 10]);
+          roundRect(ctx, 20, 20, w - 40, h - 40, 28);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        const padX = state.poseCount === 1 ? 64 : 52;
+        const topY = 58;
+        const gap = 26;
+        const slotW = w - padX * 2;
+        const slotH = Math.round(slotW * 0.72);
+        const filterStr = getFilterString();
+
+        for (let i = 0; i < state.poseCount; i++) {
+          const y = topY + i * (slotH + gap);
+          const photoSrc = state.photos[i];
+
+          ctx.save();
+          roundRect(ctx, padX, y, slotW, slotH, 20);
+          ctx.clip();
+
+          if (photoSrc) {
+            try {
+              const img = await loadImage(photoSrc);
+              ctx.filter = filterStr;
+              drawCoverImage(ctx, img, padX, y, slotW, slotH);
+              ctx.filter = 'none';
+            } catch (e) {
+              ctx.fillStyle = '#ddd';
+              ctx.fillRect(padX, y, slotW, slotH);
+            }
+          } else {
+            ctx.fillStyle = 'rgba(255,255,255,0.45)';
+            ctx.fillRect(padX, y, slotW, slotH);
+            ctx.fillStyle = frame.text;
+            ctx.font = '700 28px Fredoka, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`POSE ${i + 1}`, padX + slotW / 2, y + slotH / 2);
+          }
+          ctx.restore();
+
+          ctx.strokeStyle = frame.stitch;
+          ctx.lineWidth = frame.knit ? 6 : 4;
+          roundRect(ctx, padX, y, slotW, slotH, 20);
+          ctx.stroke();
+        }
+
+        // Footer Caption Pill (extra crisp over knitted textures)
+        const footerCenterY = topY + state.poseCount * slotH + (state.poseCount - 1) * gap + 72;
+        if (frame.knit) {
+          ctx.fillStyle = 'rgba(243,240,233,0.88)';
+          roundRect(ctx, 64, footerCenterY - 46, w - 128, 114, 28);
+          ctx.fill();
+          ctx.strokeStyle = frame.stitch;
+          ctx.lineWidth = 3;
+          roundRect(ctx, 64, footerCenterY - 46, w - 128, 114, 28);
+          ctx.stroke();
+        }
+
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        const capText = state.caption || 'P.DDD';
+        const fontCss = getCaptionFontCss();
+        ctx.font = `700 ${state.poseCount === 1 ? 52 : 44}px ${fontCss}`;
+        ctx.fillStyle = frame.knit ? '#174F75' : frame.text;
+        ctx.fillText(capText, w / 2, footerCenterY);
+
+        const subParts = [];
+        if (state.subCaption.trim()) subParts.push(state.subCaption.trim());
+        if (state.showDate) subParts.push(getCurrentDateFormatted());
+        if (subParts.length) {
+          ctx.font = '600 22px Inter, sans-serif';
+          ctx.fillStyle = frame.knit ? '#E94E35' : frame.sub;
+          ctx.fillText(subParts.join('  •  '), w / 2, footerCenterY + 42);
+        }
+
+        ctx.fillStyle = frame.accent;
+        ctx.font = '700 28px sans-serif';
+        ctx.fillText('★', 96, footerCenterY);
+        ctx.fillText('★', w - 96, footerCenterY);
+
+        drawStickers(ctx, hideSelectionRing);
+        ctx.restore();
+      }
+
+      function drawCoverImage(ctx, img, x, y, w, h) {
+        const ir = img.width / img.height;
+        const rr = w / h;
+        let sx = 0, sy = 0, sw = img.width, sh = img.height;
+        if (ir > rr) { sw = img.height * rr; sx = (img.width - sw) / 2; }
+        else { sh = img.width / rr; sy = (img.height - sh) / 2; }
+        ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+      }
+
+      function drawStickers(ctx, hideSelectionRing) {
+        state.stickers.forEach((st) => {
+          ctx.save();
+          ctx.translate(st.x, st.y);
+          ctx.rotate((st.rot || 0) * Math.PI / 180);
+          ctx.scale(st.scale || 1, st.scale || 1);
+
+          if (st.type === 'emoji') {
+            ctx.font = '84px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(st.value, 0, 0);
+            if (!hideSelectionRing && st.id === state.selectedStickerId) {
+              ctx.strokeStyle = '#E982AA';
+              ctx.lineWidth = 4;
+              ctx.setLineDash([8, 6]);
+              ctx.strokeRect(-52, -52, 104, 104);
+              ctx.setLineDash([]);
+            }
+          } else {
+            ctx.font = '700 28px Fredoka, sans-serif';
+            const tw = ctx.measureText(st.value).width;
+            const bw = tw + 40;
+            const bh = 54;
+            ctx.fillStyle = st.bg;
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 4;
+            roundRect(ctx, -bw / 2, -bh / 2, bw, bh, 27);
+            ctx.fill();
+            ctx.stroke();
+
+            ctx.fillStyle = st.fg;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(st.value, 0, 1);
+
+            if (!hideSelectionRing && st.id === state.selectedStickerId) {
+              ctx.strokeStyle = '#174F75';
+              ctx.lineWidth = 3;
+              ctx.setLineDash([8, 6]);
+              roundRect(ctx, -bw / 2 - 8, -bh / 2 - 8, bw + 16, bh + 16, 32);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+          }
+          ctx.restore();
+        });
+      }
+
+      // ============================================================
+      // STICKER DRAG
+      // ============================================================
+      function getCanvasPoint(evt) {
+        const rect = editorCanvas.getBoundingClientRect();
+        const scaleX = editorCanvas.width / rect.width;
+        const scaleY = editorCanvas.height / rect.height;
+        const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return { x: (clientX - rect.left) * scaleX, y: (clientY - rect.top) * scaleY };
+      }
+
+      function hitTestSticker(px, py) {
+        for (let i = state.stickers.length - 1; i >= 0; i--) {
+          const st = state.stickers[i];
+          const rx = st.type === 'emoji' ? 54 * (st.scale || 1) : 95 * (st.scale || 1);
+          const ry = st.type === 'emoji' ? 54 * (st.scale || 1) : 34 * (st.scale || 1);
+          if (Math.abs(px - st.x) <= rx && Math.abs(py - st.y) <= ry) return st;
+        }
+        return null;
+      }
+
+      function onPointerDown(e) {
+        const pt = getCanvasPoint(e);
+        const hit = hitTestSticker(pt.x, pt.y);
+        if (hit) {
+          state.selectedStickerId = hit.id;
+          dragInfo = { id: hit.id, ox: pt.x - hit.x, oy: pt.y - hit.y };
+          $('rngStickerSize').value = hit.scale || 1;
+          $('valStickerSize').textContent = `${Number(hit.scale || 1).toFixed(1)}x`;
+          renderEditorCanvas();
+          if (e.cancelable) e.preventDefault();
+        } else {
+          state.selectedStickerId = null;
+          renderEditorCanvas();
+        }
+      }
+
+      function onPointerMove(e) {
+        if (!dragInfo) return;
+        const pt = getCanvasPoint(e);
+        const st = state.stickers.find((s) => s.id === dragInfo.id);
+        if (!st) return;
+        st.x = pt.x - dragInfo.ox;
+        st.y = pt.y - dragInfo.oy;
+        renderEditorCanvas();
+        if (e.cancelable) e.preventDefault();
+      }
+
+      editorCanvas.addEventListener('mousedown', onPointerDown);
+      window.addEventListener('mousemove', onPointerMove);
+      window.addEventListener('mouseup', () => { dragInfo = null; });
+      editorCanvas.addEventListener('touchstart', onPointerDown, { passive: false });
+      window.addEventListener('touchmove', onPointerMove, { passive: false });
+      window.addEventListener('touchend', () => { dragInfo = null; });
+
+      // ============================================================
+      // PURE-JS ANIMATED GIF89a ENCODER
+      // ============================================================
+      function encodeAnimatedGIF(canvases, delayMs = 600) {
+        const w = canvases[0].width;
+        const h = canvases[0].height;
+        const bytes = [];
+        const writeStr = (s) => { for (let i = 0; i < s.length; i++) bytes.push(s.charCodeAt(i)); };
+        const write16 = (v) => { bytes.push(v & 0xff, (v >> 8) & 0xff); };
+
+        writeStr('GIF89a');
+        write16(w);
+        write16(h);
+        bytes.push(0xF7, 0x00, 0x00);
+
+        for (let r = 0; r < 6; r++)
+          for (let g = 0; g < 6; g++)
+            for (let b = 0; b < 6; b++)
+              bytes.push(r * 51, g * 51, b * 51);
+        for (let i = 0; i < 40; i++) {
+          const v = Math.round((i / 39) * 255);
+          bytes.push(v, v, v);
+        }
+
+        bytes.push(0x21, 0xFF, 0x0B);
+        writeStr('NETSCAPE2.0');
+        bytes.push(0x03, 0x01);
+        write16(0);
+        bytes.push(0x00);
+
+        const delayCentis = Math.max(2, Math.round(delayMs / 10));
+
+        function lzwEncode(indices) {
+          const minCodeSize = 8;
+          const clearCode = 256;
+          const eoiCode = 257;
+          let codeSize = 9;
+          let nextCode = 258;
+          const dict = new Map();
+          let bitBuf = 0, bitCount = 0;
+          const out = [];
+          const emit = (code) => {
+            bitBuf |= (code << bitCount);
+            bitCount += codeSize;
+            while (bitCount >= 8) { out.push(bitBuf & 0xff); bitBuf >>= 8; bitCount -= 8; }
+          };
+          emit(clearCode);
+          let prefix = indices[0];
+          for (let i = 1; i < indices.length; i++) {
+            const k = indices[i];
+            const key = (prefix << 8) | k;
+            if (dict.has(key)) prefix = dict.get(key);
+            else {
+              emit(prefix);
+              if (nextCode < 4096) {
+                dict.set(key, nextCode++);
+                if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+              } else {
+                emit(clearCode);
+                dict.clear();
+                nextCode = 258;
+                codeSize = 9;
+              }
+              prefix = k;
+            }
+          }
+          emit(prefix);
+          emit(eoiCode);
+          if (bitCount > 0) out.push(bitBuf & 0xff);
+          bytes.push(minCodeSize);
+          for (let i = 0; i < out.length; i += 255) {
+            const chunk = out.slice(i, i + 255);
+            bytes.push(chunk.length);
+            for (let j = 0; j < chunk.length; j++) bytes.push(chunk[j]);
+          }
+          bytes.push(0x00);
+        }
+
+        canvases.forEach((cv) => {
+          const ctx = cv.getContext('2d');
+          const imgData = ctx.getImageData(0, 0, w, h).data;
+          const indices = new Uint8Array(w * h);
+          for (let p = 0, q = 0; p < imgData.length; p += 4, q++) {
+            indices[q] = Math.min(5, Math.round(imgData[p] / 51)) * 36
+                       + Math.min(5, Math.round(imgData[p + 1] / 51)) * 6
+                       + Math.min(5, Math.round(imgData[p + 2] / 51));
+          }
+          bytes.push(0x21, 0xF9, 0x04, 0x04);
+          write16(delayCentis);
+          bytes.push(0x00, 0x00, 0x2C);
+          write16(0); write16(0); write16(w); write16(h);
+          bytes.push(0x00);
+          lzwEncode(indices);
+        });
+        bytes.push(0x3B);
+        return new Blob([new Uint8Array(bytes)], { type: 'image/gif' });
+      }
+
+      async function generateAndDownloadGIF() {
+        if (!state.photos.length) return;
+        gifStatus.classList.add('show');
+        gifStatusText.textContent = 'Membuat animasi GIF...';
+        await new Promise((r) => setTimeout(r, 40));
+        try {
+          const frame = FRAMES.find((f) => f.id === state.frameId) || FRAMES[0];
+          const filterStr = getFilterString();
+          const gw = 480, gh = 430;
+          const frames = [];
+          const sources = state.photos.length > 1 ? state.photos : [state.photos[0], state.photos[0], state.photos[0]];
+
+          for (let i = 0; i < sources.length; i++) {
+            const cv = document.createElement('canvas');
+            cv.width = gw; cv.height = gh;
+            const ctx = cv.getContext('2d');
+            ctx.fillStyle = frame.bg;
+            ctx.fillRect(0, 0, gw, gh);
+            if (frame.knit) drawKnitTexture(ctx, gw, gh, frame);
+            if (state.showStitch) {
+              ctx.strokeStyle = frame.stitch;
+              ctx.lineWidth = 3;
+              ctx.setLineDash([10, 7]);
+              roundRect(ctx, 10, 10, gw - 20, gh - 20, 18);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
+            const img = await loadImage(sources[i]);
+            ctx.save();
+            roundRect(ctx, 24, 24, gw - 48, gh - 98, 14);
+            ctx.clip();
+            ctx.filter = filterStr;
+            if (state.photos.length === 1) {
+              const z = i === 1 ? 1.06 : 1.0;
+              const zw = (gw - 48) * z, zh = (gh - 98) * z;
+              drawCoverImage(ctx, img, 24 - (zw - (gw - 48)) / 2, 24 - (zh - (gh - 98)) / 2, zw, zh);
+            } else {
+              drawCoverImage(ctx, img, 24, 24, gw - 48, gh - 98);
+            }
+            ctx.filter = 'none';
+            ctx.restore();
+            ctx.strokeStyle = frame.stitch;
+            ctx.lineWidth = 3;
+            roundRect(ctx, 24, 24, gw - 48, gh - 98, 14);
+            ctx.stroke();
+
+            if (frame.knit) {
+              ctx.fillStyle = 'rgba(243,240,233,0.9)';
+              roundRect(ctx, 70, gh - 62, gw - 140, 42, 20);
+              ctx.fill();
+            }
+            ctx.fillStyle = frame.knit ? '#174F75' : frame.text;
+            ctx.font = `700 22px ${getCaptionFontCss()}`;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText((i % 2 === 0 ? '★ ' : '💖 ') + (state.caption || 'P.DDD'), gw / 2, gh - 41);
+            frames.push(cv);
+          }
+
+          const blob = encodeAnimatedGIF(frames, state.photos.length === 1 ? 450 : 650);
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `pddd-photobox-${Date.now()}.gif`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 4000);
+          gifStatusText.textContent = 'Animasi GIF berhasil diunduh!';
+          showToast('Animasi GIF berhasil diunduh!');
+        } catch (err) {
+          gifStatusText.textContent = 'Gagal membuat GIF. Coba unduh versi PNG HD.';
+          showToast('Gagal membuat GIF, gunakan PNG HD.');
+        }
+      }
+
+      // ============================================================
+      // DOWNLOAD & GMAIL
+      // ============================================================
+      function downloadPNG() {
+        if (!state.finalDataUrl) return;
+        const a = document.createElement('a');
+        a.href = state.finalDataUrl;
+        a.download = `pddd-photobox-${Date.now()}.png`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        showToast('Foto HD (PNG) berhasil diunduh!');
+      }
+
+      function buildEmailPayload() {
+        const subject = `Foto P.DDD Photobox — ${state.name}`;
+        const body =
+          `Halo ${state.name}!\n\n` +
+          `Ini hasil foto dari DDD Photobox (${getCurrentDateFormatted()}).\n` +
+          `Caption: ${state.caption || 'P.DDD'}\n\n` +
+          `File foto HD sudah terunduh di perangkat — tinggal lampirkan file PNG/GIF ke email ini lalu kirim.\n\n` +
+          `Terima kasih sudah foto bareng P.DDD!`;
+        return { subject, body };
+      }
+
+       async function openGmailCompose() {
+  if (!state.finalDataUrl) {
+    showToast('Foto belum siap. Silakan tunggu sebentar.');
+    return;
+  }
+
+  // Fallback jika URL Apps Script belum diisi
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('PASTE_WEB_APP_URL')) {
+    downloadPNG();
+    const { subject, body } = buildEmailPayload();
+    const url = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(state.email)}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
+    showToast('URL server belum diisi — Gmail dibuka manual.');
+    return;
+  }
+
+  const btn = $('btnSendGmail');
+  const originalText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '⏳ Mengirim ke Gmail...';
+
+  try {
+    // Kompres ke JPEG agar ringan saat dikirim via Base64 (mencegah timeout/failed)
+    const compressedDataUrl = editorCanvas.toDataURL('image/jpeg', 0.85);
+    const imageBase64 = compressedDataUrl.split(',')[1];
+    const modeLabel = state.poseCount === 1 ? 'Single' : `Strip ${state.poseCount}`;
+
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        token: API_TOKEN,
+        userName: state.name || 'Momen Spesial',
+        recipientEmail: state.email,
+        caption: state.caption || 'P.DDD',
+        modeLabel,
+        fileName: `pddd-photobox-${Date.now()}.jpg`,
+        mimeType: 'image/jpeg',
+        imageBase64
+      })
+    });
+
+    const rawText = await res.text();
+    let data;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      throw new Error('Respons server bukan JSON. Pastikan akses Web App diset ke "Anyone".');
+    }
+
+    if (data.status === 'ok') {
+      showToast(`✅ Terkirim ke ${state.email} (${data.sentAt})`, 4000);
+    } else {
+      throw new Error(data.message || 'Gagal mengirim email.');
+    }
+  } catch (err) {
+    showToast('❌ Gagal: ' + err.message, 4500);
+    console.error('Error kirim Apps Script:', err);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = originalText;
+  }
+}
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast(successMsg); }
+        catch (e) { showToast('Tidak dapat menyalin teks di browser ini.'); }
+        ta.remove();
+      }
+
+      // ============================================================
+      // BUILDERS: TEMPLATES, FRAMES, FILTERS, FONTS, STICKERS, REVIEWS
+      // ============================================================
+      function applyTemplate(tpl) {
+        state.activeTemplateId = tpl.id;
+        state.frameId = tpl.frameId;
+        state.filterId = tpl.filterId;
+        state.caption = tpl.caption;
+        state.captionFont = tpl.fontId;
+        state.brightness = 100;
+        state.contrast = 100;
+        state.saturation = 100;
+        state.showStitch = true;
+
+        $('inputCaption').value = tpl.caption;
+        $('chkStitchBorder').checked = true;
+        $('rngBright').value = 100;
+        $('rngContrast').value = 100;
+        $('rngSat').value = 100;
+        $('valBright').textContent = '100%';
+        $('valContrast').textContent = '100%';
+        $('valSat').textContent = '100%';
+
+        const { w, h } = getCanvasDimensions();
+        state.stickers = tpl.stickers.map((s, idx) => ({
+          id: `tpl_${tpl.id}_${idx}_${Date.now()}`,
+          type: s.type,
+          value: s.value,
+          bg: s.bg || '#98D9BE',
+          fg: s.fg || '#174F75',
+          x: w * s.rx,
+          y: h * s.ry,
+          scale: s.scale || 1,
+          rot: s.rot || 0
+        }));
+        state.selectedStickerId = null;
+
+        buildTemplates();
+        buildFrameOptions();
+        buildFilterOptions();
+        buildFontOptions();
+        if (state.phase === 'cam' && state.photos.length > 0) setPhase('edit');
+        else renderEditorCanvas();
+        showToast(`Template "${tpl.name}" diterapkan!`);
+      }
+
+      function buildTemplates() {
+        const grid = $('templateGrid');
+        grid.innerHTML = '';
+        TEMPLATES.forEach((tpl) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'tpl-card' + (state.activeTemplateId === tpl.id ? ' active' : '');
+          btn.innerHTML = `
+            <div class="tpl-swatch-bar" style="background:${tpl.previewBg};">${tpl.previewIcons}</div>
+            <div class="tpl-name">${tpl.name}</div>
+            <div class="tpl-desc">${tpl.desc}</div>
+          `;
+          btn.addEventListener('click', () => applyTemplate(tpl));
+          grid.appendChild(btn);
+        });
+      }
+
+      function buildFrameOptions() {
+        const wrap = $('frameOptions');
+        wrap.innerHTML = '';
+        FRAMES.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'frame-choice' + (state.frameId === f.id ? ' active' : '');
+          btn.innerHTML = `<span class="frame-dot ${f.knit ? 'knit' : ''}" style="background-color:${f.bg};"></span><span>${f.name}</span>`;
+          btn.addEventListener('click', () => {
+            state.frameId = f.id;
+            state.activeTemplateId = null;
+            buildTemplates();
+            wrap.querySelectorAll('.frame-choice').forEach((el) => el.classList.remove('active'));
+            btn.classList.add('active');
+            renderEditorCanvas();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildFilterOptions() {
+        const wrap = $('filterOptions');
+        wrap.innerHTML = '';
+        FILTERS.forEach((f) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'filter-btn' + (state.filterId === f.id ? ' active' : '');
+          btn.textContent = f.name;
+          btn.addEventListener('click', () => {
+            state.filterId = f.id;
+            wrap.querySelectorAll('.filter-btn').forEach((el) => el.classList.remove('active'));
+            btn.classList.add('active');
+            renderEditorCanvas();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildFontOptions() {
+        const wrap = $('fontOptions');
+        wrap.innerHTML = '';
+        CAPTION_FONTS.forEach((fn) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'font-pill' + (state.captionFont === fn.id ? ' active' : '');
+          btn.style.fontFamily = fn.css;
+          btn.textContent = fn.label;
+          btn.addEventListener('click', () => {
+            state.captionFont = fn.id;
+            wrap.querySelectorAll('.font-pill').forEach((el) => el.classList.remove('active'));
+            btn.classList.add('active');
+            renderEditorCanvas();
+          });
+          wrap.appendChild(btn);
+        });
+      }
+
+      function buildStickerPalette() {
+        const wrap = $('stickerPalette');
+        wrap.innerHTML = '';
+        STICKER_EMOJIS.forEach((em) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-btn';
+          btn.textContent = em;
+          btn.title = 'Tambahkan stiker';
+          btn.addEventListener('click', () => addSticker({ type: 'emoji', value: em }));
+          wrap.appendChild(btn);
+        });
+        const badgeWrap = $('stickerBadgePalette');
+        badgeWrap.innerHTML = '';
+        STICKER_BADGES.forEach((b) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'sticker-badge-btn';
+          btn.style.background = b.bg;
+          btn.style.color = b.fg;
+          btn.textContent = b.text;
+          btn.addEventListener('click', () => addSticker({ type: 'badge', value: b.text, bg: b.bg, fg: b.fg }));
+          badgeWrap.appendChild(btn);
+        });
+      }
+
+      function addSticker(spec) {
+        const { w, h } = getCanvasDimensions();
+        const id = 'st_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+        state.stickers.push({
+          id,
+          type: spec.type,
+          value: spec.value,
+          bg: spec.bg || '#98D9BE',
+          fg: spec.fg || '#174F75',
+          x: w / 2 + (Math.random() - 0.5) * (w * 0.35),
+          y: h * 0.45 + (Math.random() - 0.5) * (h * 0.3),
+          scale: 1.0,
+          rot: (Math.random() - 0.5) * 14
+        });
+        state.selectedStickerId = id;
+        $('rngStickerSize').value = '1.0';
+        $('valStickerSize').textContent = '1.0x';
+        if (state.phase === 'cam' && state.photos.length > 0) setPhase('edit');
+        else renderEditorCanvas();
+        showToast('Stiker ditambahkan! Seret di foto untuk memindahkan.');
+      }
+
+      function setEditMode(mode) {
+        state.editMode = mode;
+        const isTpl = mode === 'template';
+        $('modeTemplateBtn').classList.toggle('active', isTpl);
+        $('modeManualBtn').classList.toggle('active', !isTpl);
+        $('templateModePane').classList.toggle('hidden', !isTpl);
+        $('manualModePane').classList.toggle('hidden', isTpl);
+      }
+
+      function renderReviews() {
+        const list = $('reviewList');
+        list.innerHTML = '';
+        state.reviews.forEach((r) => {
+          const item = document.createElement('div');
+          item.className = 'review-item';
+          const stars = '★'.repeat(r.rating) + '☆'.repeat(Math.max(0, 5 - r.rating));
+          item.innerHTML = `<div class="review-head"><span>${escapeHtml(r.name)}</span><span style="color:#F59E0B;">${stars}</span></div><div>${escapeHtml(r.comment)}</div>`;
+          list.appendChild(item);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+      }
+
+      function syncModeButtons() {
+        document.querySelectorAll('.mode-option').forEach((btn) => {
+          btn.classList.toggle('active', parseInt(btn.getAttribute('data-count'), 10) === state.poseCount);
+        });
+      }
+
+      // ============================================================
+      // EVENTS
+      // ============================================================
+      $('brandHome').addEventListener('click', () => goToStep(1));
+      stepBtn1.addEventListener('click', () => goToStep(1));
+      stepBtn2.addEventListener('click', () => goToStep(2));
+      stepBtn3.addEventListener('click', () => goToStep(3));
+
+      $('btnSoundToggle').addEventListener('click', () => {
+        state.soundOn = !state.soundOn;
+        $('soundIcon').textContent = state.soundOn ? '🔊' : '🔇';
+        $('soundLabel').textContent = state.soundOn ? 'Suara' : 'Senyap';
+        showToast(state.soundOn ? 'Suara shutter aktif' : 'Suara shutter dimatikan');
+      });
+
+      // Modals
+      const aboutModal = $('aboutModal');
+      const reviewModal = $('reviewModal');
+      $('btnAboutModal').addEventListener('click', () => aboutModal.classList.add('open'));
+      $('btnCloseAbout').addEventListener('click', () => aboutModal.classList.remove('open'));
+      aboutModal.addEventListener('click', (e) => { if (e.target === aboutModal) aboutModal.classList.remove('open'); });
+
+      $('btnReviewModal').addEventListener('click', () => { renderReviews(); reviewModal.classList.add('open'); });
+      $('btnFooterReview').addEventListener('click', () => { renderReviews(); reviewModal.classList.add('open'); });
+      $('btnCloseReview').addEventListener('click', () => reviewModal.classList.remove('open'));
+      reviewModal.addEventListener('click', (e) => { if (e.target === reviewModal) reviewModal.classList.remove('open'); });
+
+      // Stars
+      document.querySelectorAll('.star-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.reviewRating = parseInt(btn.getAttribute('data-star'), 10);
+          document.querySelectorAll('.star-btn').forEach((b) => {
+            b.classList.toggle('active', parseInt(b.getAttribute('data-star'), 10) <= state.reviewRating);
+          });
+        });
+      });
+
+      $('reviewForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const rName = $('revName').value.trim() || 'Anonim';
+  const rComment = $('revComment').value.trim();
+  if (!rComment) {
+    showToast('Tulis komentar singkat dulu ya!');
+    return;
+  }
+
+  // Simpan juga secara lokal di browser
+  state.reviews.unshift({ name: rName, rating: state.reviewRating, comment: rComment });
+  savePrefs();
+  renderReviews();
+
+  const submitBtn = $('reviewForm').querySelector('button[type="submit"]');
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = '⏳ Mengirim...';
+
+  try {
+    const res = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        token: API_TOKEN,
+        action: 'review',
+        name: rName,
+        rating: state.reviewRating,
+        comment: rComment
+      })
+    });
+
+    const data = JSON.parse(await res.text());
+    if (data.status === 'ok') {
+      showToast('✅ Ulasan berhasil dikirim ke Spreadsheet!');
+      $('revComment').value = '';
+    } else {
+      throw new Error(data.message || 'Gagal menyimpan ulasan.');
+    }
+  } catch (err) {
+    showToast('❌ Gagal ke Spreadsheet: ' + err.message, 4000);
+    console.error('Error kirim ulasan:', err);
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+
+      // Page 1 Form
+      document.querySelectorAll('.mode-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cnt = parseInt(btn.getAttribute('data-count'), 10);
+          if (state.poseCount !== cnt) {
+            state.poseCount = cnt;
+            state.photos = state.photos.slice(0, cnt);
+            syncModeButtons();
+          }
+        });
+      });
+
+      inputEmail.addEventListener('input', () => {
+        if (isValidEmail(inputEmail.value)) {
+          inputEmail.classList.remove('invalid');
+          emailError.classList.remove('show');
+        }
+      });
+
+      infoForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!isValidEmail(inputEmail.value)) {
+          inputEmail.classList.add('invalid');
+          emailError.classList.add('show');
+          inputEmail.focus();
+          return;
+        }
+        state.name = inputName.value.trim() || 'Momen Spesial';
+        state.email = inputEmail.value.trim();
+        state.phase = 'cam';
+        savePrefs();
+        goToStep(2);
+      });
+
+      // Page 2 Camera
+      phaseCamBtn.addEventListener('click', () => setPhase('cam'));
+      phaseEditBtn.addEventListener('click', () => { if (state.photos.length > 0) setPhase('edit'); });
+      btnMirror.addEventListener('click', () => {
+        state.mirror = !state.mirror;
+        updateMirrorUI();
+        savePrefs();
+        showToast(state.mirror ? 'Kamera di-mirror (seperti cermin)' : 'Kamera normal (tidak mirror)');
+      });
+      btnSwitchCam.addEventListener('click', () => {
+        state.facingMode = state.facingMode === 'user' ? 'environment' : 'user';
+        state.mirror = state.facingMode === 'user';
+        updateMirrorUI();
+        stopCamera();
+        startCamera();
+      });
+      $('btnRetryCamera').addEventListener('click', () => { stopCamera(); startCamera(); });
+      $('btnUseDemo').addEventListener('click', () => {
+        state.photos = [];
+        for (let i = 0; i < state.poseCount; i++) state.photos.push(generateDemoPoseDataUrl(i));
+        updatePoseSlotsUI();
+        setPhase('edit');
+        showToast('Pose demo berhasil dimuat! Yuk coba Template atau Manual.');
+      });
+
+      uploadPhotoInput.addEventListener('change', (e) => {
+        const files = Array.from(e.target.files || []);
+        if (!files.length) return;
+        const remain = state.poseCount - state.photos.length;
+        const toLoad = remain > 0 ? files.slice(0, remain) : files.slice(0, state.poseCount);
+        if (remain <= 0) state.photos = [];
+        let done = 0;
+        toLoad.forEach((file) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (ev.target && ev.target.result) state.photos.push(ev.target.result);
+            if (++done === toLoad.length) {
+              updatePoseSlotsUI();
+              if (state.photos.length >= state.poseCount) setPhase('edit');
+              showToast(`${toLoad.length} foto berhasil dimuat!`);
+            }
+          };
+          reader.readAsDataURL(file);
+        });
+        uploadPhotoInput.value = '';
+      });
+
+      btnShutter.addEventListener('click', runShutterWithTimer);
+      btnRetakeLast.addEventListener('click', () => {
+        if (!state.photos.length) return;
+        state.photos.pop();
+        updatePoseSlotsUI();
+        showToast('Foto terakhir dihapus. Ambil pose ulang!');
+      });
+      btnGoToEditFromCam.addEventListener('click', () => setPhase('edit'));
+      $('btnRetakeAllFromEdit').addEventListener('click', () => {
+        state.photos = []; state.stickers = []; state.selectedStickerId = null;
+        updatePoseSlotsUI(); setPhase('cam');
+        showToast('Siap foto ulang dari pose pertama!');
+      });
+      $('btnBackToCam').addEventListener('click', () => setPhase('cam'));
+
+      // Edit Mode Switch
+      $('modeTemplateBtn').addEventListener('click', () => setEditMode('template'));
+      $('modeManualBtn').addEventListener('click', () => setEditMode('manual'));
+      $('btnResetTemplate').addEventListener('click', () => {
+        state.stickers = []; state.selectedStickerId = null;
+        renderEditorCanvas();
+        showToast('Stiker template dibersihkan.');
+      });
+
+      // Manual Tabs
+      document.querySelectorAll('.ed-tab').forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const name = tab.getAttribute('data-tab');
+          document.querySelectorAll('.ed-tab').forEach((t) => t.classList.remove('active'));
+          tab.classList.add('active');
+          document.querySelectorAll('.ed-pane').forEach((p) => p.classList.remove('active'));
+          $(`pane-${name}`).classList.add('active');
+        });
+      });
+
+      $('chkStitchBorder').addEventListener('change', (e) => { state.showStitch = e.target.checked; renderEditorCanvas(); });
+      $('chkShowDate').addEventListener('change', (e) => { state.showDate = e.target.checked; renderEditorCanvas(); });
+
+      $('rngBright').addEventListener('input', (e) => { state.brightness = Number(e.target.value); $('valBright').textContent = `${state.brightness}%`; renderEditorCanvas(); });
+      $('rngContrast').addEventListener('input', (e) => { state.contrast = Number(e.target.value); $('valContrast').textContent = `${state.contrast}%`; renderEditorCanvas(); });
+      $('rngSat').addEventListener('input', (e) => { state.saturation = Number(e.target.value); $('valSat').textContent = `${state.saturation}%`; renderEditorCanvas(); });
+      $('btnResetAdjust').addEventListener('click', () => {
+        state.filterId = 'normal'; state.brightness = 100; state.contrast = 100; state.saturation = 100;
+        $('rngBright').value = 100; $('rngContrast').value = 100; $('rngSat').value = 100;
+        $('valBright').textContent = '100%'; $('valContrast').textContent = '100%'; $('valSat').textContent = '100%';
+        buildFilterOptions(); renderEditorCanvas();
+      });
+
+      $('rngStickerSize').addEventListener('input', (e) => {
+        const val = parseFloat(e.target.value);
+        $('valStickerSize').textContent = `${val.toFixed(1)}x`;
+        const st = state.stickers.find((s) => s.id === state.selectedStickerId);
+        if (st) { st.scale = val; renderEditorCanvas(); }
+      });
+
+      $('btnDelSelectedSticker').addEventListener('click', () => {
+        if (!state.selectedStickerId) { showToast('Klik dulu stiker di foto yang ingin dihapus.'); return; }
+        state.stickers = state.stickers.filter((s) => s.id !== state.selectedStickerId);
+        state.selectedStickerId = null;
+        renderEditorCanvas();
+      });
+      $('btnClearStickers').addEventListener('click', () => {
+        state.stickers = []; state.selectedStickerId = null;
+        renderEditorCanvas(); showToast('Semua stiker dibersihkan.');
+      });
+
+      $('inputCaption').addEventListener('input', (e) => { state.caption = e.target.value; renderEditorCanvas(); });
+      $('inputSubCaption').addEventListener('input', (e) => { state.subCaption = e.target.value; renderEditorCanvas(); });
+
+      btnFinishEdit.addEventListener('click', () => goToStep(3));
+      $('btnBackToP1').addEventListener('click', () => goToStep(1));
+
+      // Page 3 Actions
+      $('btnDownloadPNG').addEventListener('click', downloadPNG);
+      $('btnDownloadGIF').addEventListener('click', generateAndDownloadGIF);
+      $('btnSendGmail').addEventListener('click', openGmailCompose);
+      $('btnMailtoFallback').addEventListener('click', () => {
+        const { subject, body } = buildEmailPayload();
+        window.location.href = `mailto:${encodeURIComponent(state.email)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      });
+      $('btnCopyMessage').addEventListener('click', () => {
+        const { subject, body } = buildEmailPayload();
+        copyText(`Kepada: ${state.email}\nSubjek: ${subject}\n\n${body}`, 'Pesan & alamat Gmail berhasil disalin!');
+      });
+      $('btnQuickEditEmail').addEventListener('click', () => goToStep(1));
+      $('btnBackToEdit').addEventListener('click', () => { state.phase = 'edit'; goToStep(2); });
+      $('btnRetakeSession').addEventListener('click', () => {
+        state.photos = []; state.stickers = []; state.selectedStickerId = null;
+        state.phase = 'cam'; gifStatus.classList.remove('show');
+        goToStep(2); showToast('Mulai foto ulang!');
+      });
+      $('btnNewSession').addEventListener('click', () => {
+        state.photos = []; state.stickers = []; state.selectedStickerId = null;
+        state.phase = 'cam'; gifStatus.classList.remove('show');
+        goToStep(1);
+      });
+
+      // Boot
+      loadPrefs();
+      syncModeButtons();
+      updateMirrorUI();
+      buildTemplates();
+      buildFrameOptions();
+      buildFilterOptions();
+      buildFontOptions();
+      buildStickerPalette();
+      updatePoseSlotsUI();
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
